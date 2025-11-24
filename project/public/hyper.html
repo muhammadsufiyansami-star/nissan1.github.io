@@ -1,0 +1,984 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nissan chill</title>
+  <link rel="icon" type="image/x-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Nissan_2020_logo.svg/512px-Nissan_2020_logo.svg.png">
+  <style>
+    /* ===== RESET ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: whitesmoke;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: transparent;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 20px;
+      z-index: 1000;
+    }
+
+.menu-left {
+  position: absolute;
+  left: 20px;
+  top: 10px;
+}
+
+
+    .menu-right {
+      position: absolute;
+      right: 20px;
+      top: 10px;
+    }
+
+    .menu-toggle {
+      width: 28px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 100%;
+      background: black;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .menu-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: white;
+      text-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .logo span {
+      color: #e60000;
+    }
+
+    /* ===== DROPDOWN ===== */
+    .dropdown {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.9);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+      min-width: 200px;
+      z-index: 1200;
+      overflow: hidden;
+    }
+
+    .dropdown.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      color:black;
+      padding: 10px 20px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transform: translateX(-40px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .dropdown.active a {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .dropdown a:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    #dropdown1 {
+      top: 45px;
+      left: 20px;
+    }
+
+    #dropdown2 {
+      top: 45px;
+      right: 20px;
+    }
+
+    /* ===== HERO SECTION FIXED ===== */
+    .hero-section {
+      width: 100%;
+      height: 100vh; /* Full height for desktop/laptop */
+      overflow: hidden;
+      position: relative;
+      background-color: whitesmoke /* background behind contain image */
+    }
+
+    .hero-section img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Desktop: fill screen */
+      display: block;
+    }
+
+    /* Tablet View */
+    @media (max-width: 1024px) {
+      .hero-section {
+        height: auto;
+      }
+      .hero-section img {
+        width: 100%;
+        height: auto;
+        object-fit: contain; /* show full image without cropping */
+        background-color: whitesmoke;
+      }
+    }
+
+    /* Mobile View */
+    @media (max-width: 600px) {
+      .hero-section {
+        height: auto;
+      }
+      .hero-section img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        background-color: whitesmoke;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="menu-left">
+      <div id="menu1" class="menu-toggle"><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="menu-right">
+      <div id="menu2" class="menu-toggle"><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="logo">NISSAN <span>NORMAL</span></div>
+
+    <div id="dropdown1" class="dropdown">
+      <a href="nissan.html">Home</a>
+      <a href="models.html">Models</a>
+      <a href="performance.html">Performance</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="index.html">Contact</a>
+    </div>
+
+    <div id="dropdown2" class="dropdown">
+      <a href="normal.html">Normal</a>
+      <a href="sports.html">Sports</a>
+      <a href="luxury.html">Luxury</a>
+      <a href="premium.html">Premium</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <img src="https://www.nissan-global.com/JP/COMPANY/EVENTS/JMS_2023/ASSETS/IMG/img_hyper-tourer_01.jpg" alt="Nissan Hyper Tourer">
+  </section>
+
+  <script>
+    const menu1 = document.getElementById("menu1");
+    const menu2 = document.getElementById("menu2");
+    const dropdown1 = document.getElementById("dropdown1");
+    const dropdown2 = document.getElementById("dropdown2");
+
+    function toggleDropdown(menu, dropdown, otherMenu, otherDropdown) {
+      menu.classList.toggle("open");
+      dropdown.classList.toggle("active");
+      otherMenu.classList.remove("open");
+      otherDropdown.classList.remove("active");
+
+      const links = dropdown.querySelectorAll("a");
+      links.forEach((link, i) => {
+        link.style.transitionDelay = dropdown.classList.contains("active")
+          ? `${i * 0.08}s`
+          : "0s";
+      });
+    }
+
+    menu1.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleDropdown(menu1, dropdown1, menu2, dropdown2);
+    });
+
+    menu2.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleDropdown(menu2, dropdown2, menu1, dropdown1);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (
+        !menu1.contains(e.target) &&
+        !menu2.contains(e.target) &&
+        !dropdown1.contains(e.target) &&
+        !dropdown2.contains(e.target)
+      ) {
+        [menu1, menu2].forEach((m) => m.classList.remove("open"));
+        [dropdown1, dropdown2].forEach((d) => d.classList.remove("active"));
+      }
+    });
+  </script>
+
+
+
+
+ 
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nissan Hyper Tourer Experience</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      padding: 30px 20px;
+    }
+
+    section {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      max-width: 1100px;
+      margin: 0 auto 60px auto; /* space after each section */
+      padding: 25px;
+    }
+
+    .tourer-section, .futurism-section, .autonomous-section {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .tourer-text, .futurism-text, .autonomous-text {
+      flex: 1 1 50%;
+      text-align: left;
+    }
+
+    h2 {
+      font-size: 30px;
+      font-weight: bold;
+      color: #111;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 17px;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    .tourer-image, .media-item {
+      flex: 1 1 45%;
+      text-align: center;
+      padding: 10px;
+    }
+
+    img, video {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    video {
+      outline: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .tourer-section, .futurism-section, .autonomous-section {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .tourer-text, .futurism-text, .autonomous-text {
+        text-align: center;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      p {
+        font-size: 15px;
+      }
+    }
+  </style>
+
+
+
+  <!-- Section 1 -->
+  <section class="tourer-section">
+    <div class="tourer-text">
+      <h2>The Future of Premium Mobility</h2>
+      <p>
+        The Nissan Hyper Tourer concept is an all-electric minivan focusing on nurturing and reinforcing 
+        the bond between people as they journey together. The concept is geared toward individuals who 
+        appreciate the finer things in life and enjoy the company of friends and associates, whether on 
+        a road trip or business outing.
+      </p>
+    </div>
+
+    <div class="tourer-image">
+      <img src="https://www.nissan-global.com/JP/COMPANY/EVENTS/JMS_2023/ASSETS/IMG/img_hyper-tourer_02.jpg" alt="Nissan Hyper Tourer concept car">
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="tourer-section">
+    <div class="tourer-text">
+      <h2>Your Fine Driving Experience Awaits</h2>
+      <p>
+        The Nissan Hyper Tourer combines the essence of <em>omotenashi</em> (Japanese hospitality) 
+        with various advanced technologies, including autonomous driving and V2X (Vehicle-to-Everything) functionality.
+        <br><br>
+        The exterior, which conveys a sense of comfort within, is composed of smooth body panels and sharp character lines 
+        that demonstrate traditional Japanese beauty while providing high aerodynamic performance for a smooth driving experience. 
+        The signature lamp headlight and kumiko-patterned wheels create a premium feel beyond the concept's class.
+      </p>
+    </div>
+
+    <div class="tourer-image">
+      <img src="https://www.nissan-global.com/JP/COMPANY/EVENTS/JMS_2023/ASSETS/IMG/img_hyper-tourer_04.jpg" alt="Nissan Hyper Tourer side view">
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="futurism-section">
+    <div class="futurism-text">
+      <h2>Experience Japanese Futurism</h2>
+      <p>
+        Nissan's EV Technology Vision creates a spacious interior by consolidating compact components 
+        and all-solid-state batteries. Nissan's advanced e-4ORCE technology and the vehicle's ultra-low 
+        center of gravity evoke speed, comfort, and smooth driving.
+        <br><br>
+        The interior features an LED floor, 360-degree floating seats, and bio-sensing technology 
+        to ensure a pleasant travel experience.
+      </p>
+    </div>
+
+    <div class="media-container">
+      <div class="media-item">
+        <video muted="" preload="none" poster="https://www-europe.nissan-cdn.net/content/dam/Nissan/global/concept-cars/hyper-tourer/Hyper_Tourer_1.jpg.ximg.l_full_m.smart.jpg">
+          <source src="https://cdn.flixel.com/flixel/wllhe3gonpw6n5ejbbar.tablet.mp4?v=1" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <div class="media-item">
+        <img src="https://www.nissan-global.com/JP/COMPANY/EVENTS/JMS_2023/ASSETS/IMG/img_hyper-tourer_05.jpg" alt="Nissan Hyper Tourer interior design">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4 -->
+  <section class="autonomous-section">
+    <div class="autonomous-text">
+      <h2>Seamless Autonomous Comfort</h2>
+      <p>
+        The autonomous vehicle enables those in the driver's seat to focus on interacting with their travel companions. 
+        The seats can swivel 360 degrees, allowing front- and rear-seat passengers to have face-to-face interactions.
+        <br><br>
+        Passengers in the rear can use a wearable display to view and operate navigation and audio, 
+        creating a sense of unity and shared experience among all occupants.
+      </p>
+    </div>
+
+    <div class="media-container">
+      <div class="media-item">
+        <video muted="" preload="none" poster="https://www-europe.nissan-cdn.net/content/dam/Nissan/global/concept-cars/hyper-tourer/Hyper_Tourer_2.jpg.ximg.l_full_m.smart.jpg">
+          <source src="https://cdn.flixel.com/flixel/1w5te7fouvacoys4ume0.tablet.mp4?v=1" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <div class="media-item">
+        <img src="https://www.nissan-global.com/JP/COMPANY/EVENTS/JMS_2023/ASSETS/IMG/img_hyper-tourer_06.jpg" alt="Nissan Hyper Tourer 360 swivel seats interior">
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Auto play/pause videos when they enter/leave viewport
+    const videos = document.querySelectorAll('video');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.play();
+        } else {
+          entry.target.pause();
+        }
+      });
+    }, { threshold: 0.5 });
+
+    videos.forEach(video => observer.observe(video));
+  </script>
+
+
+
+
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7 Slide Slideshow</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: whitesmoke;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .slideshow-container {
+      position: relative;
+      max-width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .mySlides {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      animation: fade 1s ease-in-out;
+    }
+
+    .mySlides img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* ✅ changed from cover to contain */
+      object-position: center;
+      background-color: black; /* adds black bars instead of crop */
+    }
+
+    @keyframes fade {
+      from {opacity: 0.4}
+      to {opacity: 1}
+    }
+
+    /* Next & previous buttons */
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      width: auto;
+      padding: 16px;
+      margin-top: -22px;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      border-radius: 0 3px 3px 0;
+      user-select: none;
+      background: rgba(0,0,0,0.4);
+      transition: 0.3s;
+      z-index: 10;
+    }
+
+    .next {
+      right: 0;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .prev:hover, .next:hover {
+      background-color: rgba(0,0,0,0.7);
+    }
+
+    /* Dots */
+    .dots {
+      position: absolute;
+      right: 10px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .dot {
+      height: 12px;
+      width: 12px;
+      background-color: rgba(255,255,255,0.6);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .active, .dot:hover {
+      background-color: #fff;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .slideshow-container {
+        height: 70vh;
+      }
+
+      .mySlides img {
+        object-fit: contain; /* ✅ keep full image */
+      }
+
+      .prev, .next {
+        font-size: 14px;
+        padding: 10px;
+      }
+
+      .dot {
+        height: 10px;
+        width: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .slideshow-container {
+        height: 60vh;
+      }
+
+      .mySlides img {
+        object-fit: contain; /* ✅ keep full image */
+      }
+
+      .dot {
+        height: 8px;
+        width: 8px;
+      }
+    }
+  </style>
+
+
+
+  <div class="slideshow-container">
+
+    <div class="mySlides" style="display: none;"><img src="https://www.nissan-global.com/JP/COMPANY/EVENTS/JMS_2023/ASSETS/IMG/img_hyper-tourer_01.jpg" alt="Slide 1"></div>
+    <div class="mySlides" style="display: block;"><img src="https://www.nissan-global.com/JP/COMPANY/EVENTS/JMS_2023/ASSETS/IMG/img_hyper-tourer_02.jpg" alt="Slide 2"></div>
+    <div class="mySlides" style="display: none;"><img src="https://www.nissan-global.com/JP/COMPANY/EVENTS/JMS_2023/ASSETS/IMG/img_hyper-tourer_03.jpg" alt="Slide 3"></div>
+    <div class="mySlides" style="display: none;"><img src="https://www.nissan-global.com/JP/COMPANY/EVENTS/JMS_2023/ASSETS/IMG/img_hyper-tourer_04.jpg" alt="Slide 4"></div>
+    <div class="mySlides" style="display: none;"><img src="https://www.nissan-global.com/JP/COMPANY/EVENTS/JMS_2023/ASSETS/IMG/img_hyper-tourer_05.jpg" alt="Slide 5"></div>
+    <div class="mySlides" style="display: none;"><img src="https://www.nissan-global.com/JP/COMPANY/EVENTS/JMS_2023/ASSETS/IMG/img_hyper-tourer_06.jpg" alt="Slide 6"></div>
+    <div class="mySlides" style="display: none;"><img src="https://www.nissan-global.com/JP/COMPANY/EVENTS/JMS_2023/ASSETS/IMG/img_hyper-tourer_07.jpg" alt="Slide 7"></div>
+
+    <a class="prev" onclick="plusSlides(-1)">❮</a>
+    <a class="next" onclick="plusSlides(1)">❯</a>
+
+    <div class="dots">
+      <span class="dot" onclick="currentSlide(1)"></span>
+      <span class="dot active" onclick="currentSlide(2)"></span>
+      <span class="dot" onclick="currentSlide(3)"></span>
+      <span class="dot" onclick="currentSlide(4)"></span>
+      <span class="dot" onclick="currentSlide(5)"></span>
+      <span class="dot" onclick="currentSlide(6)"></span>
+      <span class="dot" onclick="currentSlide(7)"></span>
+    </div>
+
+  </div>
+
+  <script>
+    let slideIndex = 0;
+    let slides = document.getElementsByClassName("mySlides");
+    let dots = document.getElementsByClassName("dot");
+    let slideInterval;
+
+    function showSlides(n) {
+      if (n > slides.length) {slideIndex = 1}
+      if (n < 1) {slideIndex = slides.length}
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+      }
+      slides[slideIndex - 1].style.display = "block";
+      dots[slideIndex - 1].className += " active";
+    }
+
+    function plusSlides(n) {
+      clearInterval(slideInterval);
+      showSlides(slideIndex += n);
+      autoSlide();
+    }
+
+    function currentSlide(n) {
+      clearInterval(slideInterval);
+      showSlides(slideIndex = n);
+      autoSlide();
+    }
+
+    function autoSlide() {
+      slideInterval = setInterval(() => {
+        slideIndex++;
+        if (slideIndex > slides.length) slideIndex = 1;
+        showSlides(slideIndex);
+      }, 4000); // 4 seconds
+    }
+
+    // Initialize
+    slideIndex = 1;
+    showSlides(slideIndex);
+    autoSlide();
+  </script>
+
+
+
+
+<footer class="footer-real">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand-chat">
+        <a href="/" class="footer-logo" aria-label="Homepage">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Nissan_2020_logo.svg/512px-Nissan_2020_logo.svg.png" alt="Brand Logo">
+        </a>
+        <button class="footer-live-chat" aria-label="Live Chat">Live Chat</button>
+      </div>
+
+      <nav class="footer-nav">
+        <div class="footer-column">
+          <h4>ABOUT</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/about.html">About Nissan</a></li>
+            <li><a href="https://www.nissanusa.com/about/culture.html">Culture</a></li>
+            <li><a href="https://usa.nissannews.com/en-US/">News &amp; Events</a></li>
+            <li><a href="https://www.nissanusa.com/business-fleet.html">Business &amp; Fleet</a></li>
+            <li><a href="https://www.nissanusa.com/accessibility.html">Accessibility</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>SHOP</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/vehicles/new.html">All Vehicles</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/search-inventory">Search Inventory</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/request-brochure.html">View a Brochure</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/build-price">Build &amp; Price</a></li>
+            <li><a href="https://www.nissanusa.com/dealer-locator.html">Locate a Dealer</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>OWNERS</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/owners.html">Owner Portal</a></li>
+            <li><a href="https://www.nissanusa.com/parts-service">Schedule Service</a></li>
+            <li><a href="https://www.nissanusa.com/owners/manuals-guides.html">Manuals &amp; Guides</a></li>
+            <li><a href="https://www.nissanusa.com/connect.html">Connected Services</a></li>
+            <li><a href="https://www.nissanusa.com/maintenance-schedules/">Maintenance Schedules</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>OFFERS &amp; FINANCING</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/shopping-tools/deals-incentives-offers.html">Deals &amp; Offers</a></li>
+            <li><a href="https://www.nissanfinance.com/s/login/?language=en_US">Financing Options</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/lease-finance-payment-calculator">Estimate Payments</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/pre-approval.html">Get Pre-Approved</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/request-internet-quote.html">Internet Quote</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-middle">
+      <div class="footer-social">
+        <a href="https://www.tiktok.com/@nissanusa?lang=en" aria-label="TikTok">TikTok</a>
+        <a href="https://www.instagram.com/nissanusa/" aria-label="Instagram">Instagram</a>
+        <a href="https://www.youtube.com/user/nissanusa/featured" aria-label="YouTube">YouTube</a>
+        <a href="https://twitter.com/NissanUSA" aria-label="Twitter">Twitter</a>
+        <a href="https://www.facebook.com/nissanusa/" aria-label="Facebook">Facebook</a>
+        <a href="https://www.pinterest.com/nissanusa/" aria-label="Pinterest">Pinterest</a>
+      </div>
+
+      <div class="footer-extras">
+        <div class="footer-language">
+          <label for="lang-select" class="sr-only">Select Language</label>
+          <select id="lang-select" aria-label="Language selection">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+        <div class="footer-links-small">
+          <a href="https://www.nissanusa.com/sitemap.html">Site Map</a>
+          <a href="https://www.nissanusa.com/contact-us.html">Contact Us</a>
+          <a href="https://www.nissanusa.com/data-privacy.html">Do Not Sell or Share My Personal Information</a>
+          <a href="https://www.nissanusa.com/legal-terms.html">Terms of Use</a>
+          <a href="https://www.nissanusa.com/privacy.html">Privacy Notice</a>
+          <a href="https://www.nissanusa.com/recalls-vin">Recall Information</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="current-year">2025</span> Nissan. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* ✅ Prevent horizontal overflow */
+  }
+
+  .footer-real {
+    background-color: whitesmoke;
+    color: darkred;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding: 40px 20px;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    width: 100%;
+  }
+
+  .footer-brand-chat {
+    flex: 1 1 200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo img {
+    height: 110px;
+    max-width: 100%;
+    filter: brightness(0.95) contrast(1);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+
+  .footer-logo img:hover {
+    filter: brightness(1) contrast(1.05);
+    transform: scale(1.05);
+  }
+
+  .footer-live-chat {
+    padding: 10px 16px;
+    background: transparent;
+    border: 1px solid darkred;
+    color: black;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .footer-live-chat:hover {
+    border-color: darkred;
+    background-color: whitesmoke;
+  }
+
+  .footer-nav {
+    flex: 3 1 600px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    width: 100%;
+  }
+
+  .footer-column h4 {
+    color: black;
+    font-size: 13px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-column li {
+    margin: 8px 0;
+    font-size: 14px;
+  }
+
+  .footer-column li a {
+    color: darkred;
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .footer-column li a:hover {
+    color: black;
+    text-decoration: underline;
+  }
+
+  .footer-middle {
+    border-top: 1px solid darkred;
+    padding-top: 30px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-social a {
+    color: darkred;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-social a:hover {
+    color: black;
+  }
+
+  .footer-extras {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .footer-language select {
+    background-color: transparent;
+    color: black;
+    border: 1px solid darkred;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .footer-links-small {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links-small a {
+    color: black;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .footer-links-small a:hover {
+    color: black;
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid darkred;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: darkred;
+  }
+
+  /* ✅ Responsive Fixes */
+  @media (max-width: 900px) {
+    .footer-nav {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 30px;
+    }
+    .footer-nav {
+      grid-template-columns: 1fr;
+    }
+    .footer-middle {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .footer-extras {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+    .footer-links-small {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+</style>
+
+<script>
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+</body></html>

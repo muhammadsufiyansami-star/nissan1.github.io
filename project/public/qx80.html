@@ -1,0 +1,1403 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nissan QX80</title>
+  <link rel="icon" type="image/x-icon" href="https://www.optikauto.com/cdn/shop/files/Infiniti-QX50-_2019-2022_-Front-Grille-Emblem-_Chrome_-INFINITI-32176240.jpg">
+
+  <style>
+    /* ===== GLOBAL ===== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: whitesmoke;
+      color: gray;
+      width: 100%;
+      overflow-x: hidden; /* ✅ Prevents sideways scroll */
+    }
+
+    /* ===== HERO IMAGE ===== */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    .hero {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-section {
+        height: auto;
+      }
+      .hero {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+      }
+    }
+
+    /* ===== PERFORMANCE SECTION ===== */
+    .performance-section {
+      text-align: center;
+      max-width: 900px;
+      margin: 100px auto;
+      padding: 60px 20px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .performance-section h1 {
+      font-weight: bold;
+      font-size: 28px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    .performance-section p {
+      font-size: 16px;
+      color: #555;
+      max-width: 700px;
+      margin: 10px auto 40px;
+      line-height: 1.5;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      text-align: center;
+      width: 100%;
+    }
+
+    .stat {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .stat h2 {
+      font-size: 24px;
+      color: #111;
+      margin-bottom: 5px;
+    }
+
+    .stat p {
+      font-size: 14px;
+      color: #666;
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .stats {
+        flex-direction: column;
+        align-items: center;
+      }
+      .stat {
+        margin-bottom: 20px;
+      }
+    }
+
+    /* ===== HEADER (BOTTOM FIXED) ===== */
+    header {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 20px;
+      z-index: 2000; /* ✅ raised above hero */
+      border-top: 2px solid rgba(0, 0, 0, 0.1);
+      box-sizing: border-box;
+      overflow: visible; /* ✅ allows dropdowns to open fully */
+    }
+
+    /* ===== MENUS ===== */
+    .menu-left {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+    }
+
+    .menu-right {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+    }
+
+    .menu-toggle {
+      width: 28px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 100%;
+      background: black;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .menu-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* ===== LOGO ===== */
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: white;
+      text-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    .logo span {
+      color: #e60000;
+    }
+
+    /* ===== SEARCH BAR ===== */
+    .search-bar {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-bar input {
+      width: 180px;
+      padding: 6px 12px;
+      border-radius: 25px;
+      border: none;
+      font-size: 13px;
+      color: white;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .search-bar input:focus {
+      border-color: #e60000;
+      box-shadow: 0 0 8px rgba(230, 0, 0, 0.5);
+      outline: none;
+    }
+
+    /* ===== DROPDOWN MENUS ===== */
+    .dropdown {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.9);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+      min-width: 200px;
+      z-index: 2100; /* ✅ ensures above header */
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .dropdown.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transform: translateX(-40px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .dropdown.active a {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .dropdown a:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    #dropdown1 {
+      bottom: 55px;
+      left: 10px;
+    }
+
+    #dropdown2 {
+      bottom: 55px;
+      right: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .logo {
+        font-size: 1.5rem;
+      }
+      .search-bar input {
+        width: 150px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <img src="https://www.infinitiusa.com/content/dam/Infiniti/US/homepage-redesign/pfa-offers/2025-infiniti-qx80-0-percent-apr-finance-offer.jpg" alt="Infiniti Q50 Hero" class="hero">
+  </section>
+<!-- HEADER (BOTTOM) -->
+  <header>
+    <div class="menu-left">
+      <div id="menu1" class="menu-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="menu-right">
+      <div id="menu2" class="menu-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="logo">NISSAN <span>LUXURY</span></div>
+
+
+    <div id="dropdown1" class="dropdown">
+      <a href="nissan.html">Home</a>
+      <a href="models.html">Models</a>
+      <a href="performance.html">Performance</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="index.html">Contact</a>
+    </div>
+
+    <div id="dropdown2" class="dropdown">
+      <a href="normal.html">Normal</a>
+      <a href="sports.html">Sports</a>
+      <a href="luxury.html">Luxury</a>
+      <a href="premium.html">Premium</a>
+    </div>
+  </header>
+
+  <!-- JS MENU FUNCTIONALITY -->
+  <script>
+    const menu1 = document.getElementById("menu1");
+    const menu2 = document.getElementById("menu2");
+    const dropdown1 = document.getElementById("dropdown1");
+    const dropdown2 = document.getElementById("dropdown2");
+
+    menu1.addEventListener("click", () => {
+      menu1.classList.toggle("open");
+      dropdown1.classList.toggle("active");
+      dropdown2.classList.remove("active");
+      menu2.classList.remove("open");
+    });
+
+    menu2.addEventListener("click", () => {
+      menu2.classList.toggle("open");
+      dropdown2.classList.toggle("active");
+      dropdown1.classList.remove("active");
+      menu1.classList.remove("open");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!menu1.contains(e.target) && !dropdown1.contains(e.target) &&
+          !menu2.contains(e.target) && !dropdown2.contains(e.target)) {
+        dropdown1.classList.remove("active");
+        dropdown2.classList.remove("active");
+        menu1.classList.remove("open");
+        menu2.classList.remove("open");
+      }
+    });
+  </script>
+
+
+
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INFINITI QX80 Commanding Confidence</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #222;
+    }
+
+    .section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 10%;
+      background-color: #fff;
+      flex-wrap: wrap;
+    }
+
+    .text {
+      flex: 1;
+      min-width: 300px;
+      margin-right: 40px;
+    }
+
+    .text h2 {
+      font-size: 36px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      color: #111;
+    }
+
+    .text p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .image {
+      flex: 1;
+      min-width: 300px;
+      text-align: right;
+    }
+
+    .image img {
+      width: 100%;
+      max-width: 550px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .text {
+        margin-right: 0;
+        margin-bottom: 30px;
+      }
+
+      .image {
+        text-align: center;
+      }
+    }
+  </style>
+
+
+
+  <section class="section">
+    <div class="text">
+      <h2>COMMANDING CONFIDENCE</h2>
+      <p>QX80 is the most hospitable, technologically-advanced vehicle INFINITI has ever built — and with that approach to innovation comes a future-forward focus on designing a confidence-inspiring drive.</p>
+    </div>
+    <div class="image">
+      <img src="https://www.infinitiusa.com/content/dam/Infiniti/US/homepage-redesign/homepage-b/INF_QX80_Still_L-v2.jpg" alt="INFINITI QX80 Commanding Confidence">
+    </div>
+  </section>
+
+
+
+
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INFINITI QX80 Offers</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #000;
+    }
+
+    .offer-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px;
+      background: #fff;
+      flex-wrap: wrap;
+    }
+
+    .offer-text {
+      flex: 1;
+      font-weight: bold;
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .offer-text h1 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .offer-text h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .offer-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .offer-image img {
+      width: 90%;
+      max-width: 550px;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .offer-section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .offer-text {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+    }
+  </style>
+
+
+  <section class="offer-section">
+    <div class="offer-text">
+      <h1>DRIVE HOME INFINITI'S BEST OFFERS</h1>
+      <h2>ON NEW 2025 QX80 VEHICLES</h2>
+      <p>0% APR Financing <br>for well-qualified buyers</p>
+      <p>OR</p>
+      <p>INFINITI Retail Bonus </p>
+      <p>QX80: $10,000<br>now through 11/03/25</p>
+    </div>
+
+    <div class="offer-image">
+      <img src="https://www-europe.infiniti-cdn.net/content/dam/Infiniti/2025/vehicles/qx80/continue-exploring/2025-infiniti-qx80-explore-specs.jpg" alt="INFINITI QX80 Offer Image">
+    </div>
+  </section>
+
+
+
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INFINITI QX80 Interior</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #222;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      gap: 0;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 20px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    /* Left large image */
+    .left-large {
+      width: 65%;
+    }
+
+    .left-large img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Right smaller image with para below */
+    .right-small {
+      width: 33%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .right-small img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .description {
+      background-color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      text-align: justify;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Big bottom image touching edges */
+    .bottom-image {
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 20px;
+    }
+
+    .bottom-image img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      margin-bottom: 0;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .top-row {
+        flex-direction: column;
+      }
+      .left-large, .right-small {
+        width: 100%;
+      }
+      .left-large img {
+        height: auto;
+      }
+      .right-small img {
+        height: auto;
+      }
+      .bottom-image img {
+        height: auto;
+      }
+    }
+  </style>
+
+
+  <section class="container">
+    <div class="top-row">
+      <!-- Left large image -->
+      <div class="left-large">
+        <img src="https://www.infinitiusa.com/content/dam/Infiniti/US/assets/2026/qx80/2026-infiniti-qx80-83816-exterior-kcn.png" alt="QX80 Interior Left View">
+      </div>
+
+      <!-- Right smaller image + small paragraph -->
+      <div class="right-small">
+        <img src="https://wieck-infiniti-production.s3.amazonaws.com/photos/2994c250a37de884baf51702bccc6574fa4551f1/preview-928x522.jpg" alt="QX80 Interior Detail">
+        <div class="description">
+          <h3>Luxury Meets Innovation</h3>
+          <p>
+            Experience a cabin where modern design meets unmatched craftsmanship. 
+            The QX80 interior surrounds you with comfort, convenience, and elegant precision.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Big image below both with no gap -->
+    <div class="bottom-image">
+      <img src="https://www-europe.infiniti-cdn.net/content/dam/Infiniti/2025/vehicles/qx80/continue-exploring/2025-infiniti-qx80-explore-specs.jpg" alt="QX80 Interior Full View">
+    </div>
+  </section>
+
+
+
+<section class="gtr-features">
+  <div class="feature-content">
+    <h2>FEATURES</h2>
+    <h1>Experience INFINITI</h1>
+
+    <!-- Buttons -->
+    <div class="feature-buttons">
+      <button class="tab-btn active" data-target="aero">Attention
+to Detail</button>
+      <button class="tab-btn" data-target="engine">Commitment
+to Owners</button>
+      <button class="tab-btn" data-target="handling">Challenging
+Convention</button>
+    </div>
+  </div>
+
+  <!-- Feature Sections -->
+  <div class="feature-sections">
+    <div class="feature-item active" id="aero">
+      <div class="feature-container">
+        <div class="feature-text">
+          <p>
+         INFINITI is founded on attention-to-detail designed to give you what you need to be Infinitely You. This driving philosophy is reflected in every signature feature across our refined luxury range and showcased in our commitment to an accommodating, attentive ownership experience built entirely around you.
+          </p>
+        </div>
+        <div class="feature-image">
+          <img src="https://www.infinitiusa.com/content/dam/Infiniti/US/homepage-redesign/tabs/infiniti-qx80-interior-driver-console-attention-to-detail-xl.jpg" alt="Aerodynamics">
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-item" id="engine">
+      <div class="feature-container">
+        <div class="feature-text">
+          <p>
+        INFINITI cares about its owners in the most genuine sense of the word – a commitment we stand behind through thoughtful initiatives like our INFINITI Premium Care integrated vehicle maintenance plan, our robust series of Roadside Assistance services, and our luxuriously hospitable Retailer spaces. 
+          </p>
+        </div>
+        <div class="feature-image">
+          <img src="https://www.infinitiusa.com/content/dam/Infiniti/US/homepage-redesign/tabs/infiniti-qx80-interior-commitment-to-owners-xl.jpg" alt="Twin Turbo V6 Engine">
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-item" id="handling">
+      <div class="feature-container">
+        <div class="feature-text">
+          <p>
+         INFINITI believes that luxury comes about by pushing the boundaries of possibility. We’re dedicated to defying the status quo, from forward-thinking technologies like our uncompromising VC-Turbo engine to sophisticated amenities like our newly refined INFINITI InTouch™ vehicle connected services.
+          </p>
+        </div>
+        <div class="feature-image">
+          <img src="https://www.infinitiusa.com/content/dam/Infiniti/US/homepage-redesign/tabs/infiniti-qx80-exterior-challenging-convention-xl.jpg" alt="Dynamic Handling">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ===== BASE ===== */
+.gtr-features {
+  background: whitesmoke;
+  color: black;
+  font-family: 'Poppins', sans-serif;
+  padding: 80px 10%;
+  text-align: left;
+}
+
+/* ===== HEADINGS ===== */
+.gtr-features h2 {
+  color: black;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.gtr-features h1 {
+  font-size: 38px;
+  margin-bottom: 25px;
+}
+
+/* ===== BUTTONS ===== */
+.feature-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.feature-buttons button {
+  background: transparent;
+  border: 2px solid whitesmoke;
+  color:black;
+  padding: 10px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+.feature-buttons button.active,
+.feature-buttons button:hover {
+  background: orange;
+  color: black;
+}
+
+/* ===== FEATURE SECTIONS ===== */
+.feature-sections {
+  position: relative;
+}
+
+.feature-item {
+  display: none;
+  animation: fadeIn 0.6s ease;
+}
+
+.feature-item.active {
+  display: block;
+}
+
+/* ===== FEATURE CONTAINER ===== */
+.feature-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.feature-image img {
+  width: 550px;
+  border-radius: 20px;
+  transition: transform 0.6s ease;
+}
+
+.feature-image img:hover {
+  transform: scale(1.03);
+}
+
+.feature-text {
+  flex: 1;
+  font-size: 17px;
+  line-height: 1.7;
+  color:black;
+  font-weight: 600; /* <-- Bold text */
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .feature-container {
+    flex-direction: column;
+  }
+
+  .feature-image img {
+    width: 100%;
+  }
+
+  .gtr-features h1 {
+    font-size: 28px;
+  }
+}
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .feature-container {
+    flex-direction: column-reverse; /* ✅ text above image */
+    text-align: center; /* ✅ better visual balance */
+  }
+
+  .feature-text {
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .feature-image img {
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .gtr-features h1 {
+    font-size: 30px;
+  }
+
+  .feature-buttons {
+    justify-content: center;
+  }
+}
+
+</style>
+
+<script>
+const buttons = document.querySelectorAll('.tab-btn');
+const items = document.querySelectorAll('.feature-item');
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Activate button
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // Show corresponding section
+    items.forEach(item => item.classList.remove('active'));
+    document.getElementById(btn.dataset.target).classList.add('active');
+  });
+});
+</script>
+<!-- 2026 INFINITI QX80 FEATURE SECTION -->
+<section class="qx80-feature">
+  <div class="image-overlay">
+    <img src="https://www.infinitiusa.com/content/dam/Infiniti/US/homepage-redesign/homepage-b/pfa-hp/qx80/HomepagePFA_Lineup_QX80-v5.jpg" alt="2026 INFINITI QX80 luxury SUV exterior view">
+    <div class="text-content">
+      <p class="play"><strong>THE NEW 2026 INFINITI QX80</strong></p>
+      <h2>True Power <span>Meets Prestige</span></h2>
+      <p class="tagline">
+        The 2026 INFINITI QX80 redefines what it means to travel in style. With commanding presence, 
+        advanced technology, and exquisite craftsmanship, this full-size luxury SUV is built to impress — 
+        whether cruising the city or exploring beyond it. Every drive is an experience in power, precision, and comfort.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ===== QX80 FEATURE SECTION ===== */
+.qx80-feature {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: pink;
+}
+
+.qx80-feature img {
+  width: 100%;
+  height: 100%;
+  max-height: 650px;
+  object-fit: cover;
+  filter: brightness(0.75);
+  display: block;
+}
+
+.image-overlay {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.text-content {
+  position: absolute;
+  bottom: 10%;
+  left: 8%;
+  color: white;
+  text-shadow: 0 2px 8px pink;
+}
+
+.text-content .play {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+  background: rgba(255,255,255,0.1);
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  backdrop-filter: blur(3px);
+}
+
+.text-content h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.text-content h2 span {
+  color: black; /* accent color */
+}
+
+.text-content .tagline {
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.4;
+  max-width: 600px;
+}
+
+/* Responsive design for tablet and mobile */
+@media (max-width: 1024px) {
+  .text-content h2 {
+    font-size: 2.2rem;
+  }
+  .text-content .tagline {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .text-content {
+    left: 5%;
+    bottom: 8%;
+    text-align: left;
+  }
+  .text-content h2 {
+    font-size: 1.8rem;
+  }
+  .text-content .tagline {
+    font-size: 1rem;
+  }
+  .text-content .play {
+    font-size: 1rem;
+    padding: 5px 10px;
+  }
+}
+</style>
+
+
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INFINITI Concepts</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #222;
+    }
+
+    .concept-section {
+      padding: 60px 5%;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 30px;
+      flex-wrap: wrap;
+      background-color: #f4f4f4;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: 30%;
+      min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #000;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .card a {
+      text-decoration: none;
+      background-color: black;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      align-self: flex-start;
+      transition: background-color 0.3s ease;
+    }
+
+    .card a:hover {
+      background-color: orange;
+      color: black;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .concept-section {
+        flex-direction: column;
+        align-items: center;
+      }
+      .card {
+        width: 90%;
+      }
+      .card img {
+        height: 200px;
+      }
+    }
+  </style>
+
+
+
+  <section class="concept-section">
+    <!-- Card 1 -->
+    <div class="card">
+      <img src="https://www.infinitiusa.com/content/dam/Infiniti/US/embargo/qx65-monograph/entry-points/homepage/infiniti-qx65-monograph-d-v3.jpg" alt="QX65 Monograph Concept">
+      <div class="card-content">
+        <h2>Channeling A Legend: The QX65 Monograph Concept</h2>
+        <p>Revealed at Pebble Beach, the elegant yet bold fastback silhouette of the QX65 Monograph coupe-crossover embodies the future of INFINITI design.</p>
+        <a href="https://www.infinitiusa.com/shopping-tools/build-price?models=qx80">Read More</a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <img src="https://www.infinitiusa.com/content/dam/Infiniti/US/future-concept-vehicles/qx80/New/Entrypoint/infiniti-qx80-r-spec-performance-luxury-suv-concept-D.jpg" alt="QX80 R-Spec Concept">
+      <div class="card-content">
+        <h2>Exhilarating Performance with the QX80 R-Spec</h2>
+        <p>INFINITI unveils an exciting new QX80 built for raw power and performance, featuring a GT-R NISMO-sourced 3.8-liter twin-turbo V6 engine.</p>
+        <a href="https://www.infinitiusa.com/contact-infiniti-retailer.html">Read More</a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <img src="https://www.infinitiusa.com/content/dam/Infiniti/US/homepage-redesign/carousel/2026-infiniti-qx60-v2.jpg" alt="2026 INFINITI QX60">
+      <div class="card-content">
+        <h2>True Luxury Leads: The 2026 INFINITI QX60</h2>
+        <p>Step inside the redefined three-row luxury crossover that exceeds every expectation — the sophisticated new 2026 INFINITI QX60.</p>
+        <a href="https://www.infinitiusa.com/owners.html">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+
+
+<footer class="footer-real">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand-chat">
+        <a href="/" class="footer-logo" aria-label="Homepage">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Nissan_2020_logo.svg/512px-Nissan_2020_logo.svg.png" alt="Brand Logo">
+        </a>
+        <button class="footer-live-chat" aria-label="Live Chat">Live Chat</button>
+      </div>
+
+      <nav class="footer-nav">
+        <div class="footer-column">
+          <h4>ABOUT</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/about.html">About Nissan</a></li>
+            <li><a href="https://www.nissanusa.com/about/culture.html">Culture</a></li>
+            <li><a href="https://usa.nissannews.com/en-US/">News &amp; Events</a></li>
+            <li><a href="https://www.nissanusa.com/business-fleet.html">Business &amp; Fleet</a></li>
+            <li><a href="https://www.nissanusa.com/accessibility.html">Accessibility</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>SHOP</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/vehicles/new.html">All Vehicles</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/search-inventory">Search Inventory</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/request-brochure.html">View a Brochure</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/build-price">Build &amp; Price</a></li>
+            <li><a href="https://www.nissanusa.com/dealer-locator.html">Locate a Dealer</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>OWNERS</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/owners.html">Owner Portal</a></li>
+            <li><a href="https://www.nissanusa.com/parts-service">Schedule Service</a></li>
+            <li><a href="https://www.nissanusa.com/owners/manuals-guides.html">Manuals &amp; Guides</a></li>
+            <li><a href="https://www.nissanusa.com/connect.html">Connected Services</a></li>
+            <li><a href="https://www.nissanusa.com/maintenance-schedules/">Maintenance Schedules</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>OFFERS &amp; FINANCING</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/shopping-tools/deals-incentives-offers.html">Deals &amp; Offers</a></li>
+            <li><a href="https://www.nissanfinance.com/s/login/?language=en_US">Financing Options</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/lease-finance-payment-calculator">Estimate Payments</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/pre-approval.html">Get Pre-Approved</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/request-internet-quote.html">Internet Quote</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-middle">
+      <div class="footer-social">
+        <a href="https://www.tiktok.com/@nissanusa?lang=en" aria-label="TikTok">TikTok</a>
+        <a href="https://www.instagram.com/nissanusa/" aria-label="Instagram">Instagram</a>
+        <a href="https://www.youtube.com/user/nissanusa/featured" aria-label="YouTube">YouTube</a>
+        <a href="https://twitter.com/NissanUSA" aria-label="Twitter">Twitter</a>
+        <a href="https://www.facebook.com/nissanusa/" aria-label="Facebook">Facebook</a>
+        <a href="https://www.pinterest.com/nissanusa/" aria-label="Pinterest">Pinterest</a>
+      </div>
+
+      <div class="footer-extras">
+        <div class="footer-language">
+          <label for="lang-select" class="sr-only">Select Language</label>
+          <select id="lang-select" aria-label="Language selection">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+        <div class="footer-links-small">
+          <a href="https://www.nissanusa.com/sitemap.html">Site Map</a>
+          <a href="https://www.nissanusa.com/contact-us.html">Contact Us</a>
+          <a href="https://www.nissanusa.com/data-privacy.html">Do Not Sell or Share My Personal Information</a>
+          <a href="https://www.nissanusa.com/legal-terms.html">Terms of Use</a>
+          <a href="https://www.nissanusa.com/privacy.html">Privacy Notice</a>
+          <a href="https://www.nissanusa.com/recalls-vin">Recall Information</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="current-year">2025</span> Nissan. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* ✅ Prevent horizontal overflow */
+  }
+
+  .footer-real {
+    background-color: whitesmoke;
+    color: darkred;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding: 40px 20px;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    width: 100%;
+  }
+
+  .footer-brand-chat {
+    flex: 1 1 200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo img {
+    height: 110px;
+    max-width: 100%;
+    filter: brightness(0.95) contrast(1);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+
+  .footer-logo img:hover {
+    filter: brightness(1) contrast(1.05);
+    transform: scale(1.05);
+  }
+
+  .footer-live-chat {
+    padding: 10px 16px;
+    background: transparent;
+    border: 1px solid darkred;
+    color: black;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .footer-live-chat:hover {
+    border-color: darkred;
+    background-color: whitesmoke;
+  }
+
+  .footer-nav {
+    flex: 3 1 600px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    width: 100%;
+  }
+
+  .footer-column h4 {
+    color: black;
+    font-size: 13px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-column li {
+    margin: 8px 0;
+    font-size: 14px;
+  }
+
+  .footer-column li a {
+    color: darkred;
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .footer-column li a:hover {
+    color: black;
+    text-decoration: underline;
+  }
+
+  .footer-middle {
+    border-top: 1px solid darkred;
+    padding-top: 30px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-social a {
+    color: darkred;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-social a:hover {
+    color: black;
+  }
+
+  .footer-extras {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .footer-language select {
+    background-color: transparent;
+    color: black;
+    border: 1px solid darkred;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .footer-links-small {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links-small a {
+    color: black;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .footer-links-small a:hover {
+    color: black;
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid darkred;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: darkred;
+  }
+
+  /* ✅ Responsive Fixes */
+  @media (max-width: 900px) {
+    .footer-nav {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 30px;
+    }
+    .footer-nav {
+      grid-template-columns: 1fr;
+    }
+    .footer-middle {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .footer-extras {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+    .footer-links-small {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+</style>
+
+<script>
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+</body></html>

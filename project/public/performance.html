@@ -1,0 +1,1385 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nissan Performance</title>
+
+<link rel="icon" type="image/x-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Nissan_2020_logo.svg/512px-Nissan_2020_logo.svg.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: whitesmoke;
+    overflow-x: hidden;
+  }
+
+  /* HERO SECTION */
+  .hero-section {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .hero-section img.hero {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-section {
+      height: auto;
+    }
+    .hero-section img.hero {
+      height: auto;
+      object-fit: contain;
+    }
+  }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 10px 20px;
+    backdrop-filter: blur(8px);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* LOGO */
+  .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 0 12px rgba(0,0,0,0.8);
+  }
+  .logo span {
+    color: #e60000;
+  }
+
+  /* SEARCH BAR */
+  .search-bar {
+    position: absolute;
+    top: 65px;
+  }
+
+  .search-bar input {
+    width: 260px;
+    padding: 8px 14px;
+    border-radius: 25px;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+  }
+
+  /* HAMBURGERS */
+  .menu-toggle {
+    width: 28px;
+    height: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: absolute;
+    z-index: 1200;
+  }
+
+  .menu-left { left: 20px; top: 10px; }
+  .menu-right { right: 20px; top: 10px; }
+
+  .menu-toggle span {
+    height: 3px;
+    background: black;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+  }
+
+  .menu-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .menu-toggle.open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* DROPDOWNS */
+  .dropdown {
+    position: absolute;
+    background: rgba(0,0,0,0.9);
+    border-radius: 10px;
+    padding: 0;
+    min-width: 200px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 2000;
+
+    /* FIX: force vertical layout */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .dropdown.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .dropdown a {
+    display: block !important;
+    width: 100%;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: white;
+    transition: 0.25s ease;
+  }
+
+  .dropdown a:hover {
+    background: rgba(255,255,255,0.1);
+  }
+
+  .left-dropdown { left: 20px; top: 60px; }
+  .right-dropdown { right: 20px; top: 60px; }
+
+</style>
+</head>
+
+<body>
+
+ </head><body><section class="hero-section">
+    <img src="https://www.nissan-global.com/EN/STORIES/RELEASES/all-new-z-hidden-designs/ASSETS/IMG/test1.jpg" alt="Nissan GT-R Hero" class="hero">
+  </section>
+
+<!-- HEADER -->
+<header>
+
+  <!-- LEFT MENU -->
+  <div id="menuLeft" class="menu-toggle menu-left">
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- RIGHT MENU -->
+  <div id="menuRight" class="menu-toggle menu-right">
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- LOGO -->
+  <div class="logo">NISSAN <span>PERFORMANCE</div>
+
+ 
+
+  <!-- LEFT DROPDOWN -->
+  <div id="dropdownLeft" class="dropdown left-dropdown">
+    <a href="nissan.html">Home</a>
+    <a href="models.html">Models</a>
+    <a href="performance.html">Performance</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="index.html">Contact</a>
+  </div>
+
+  <!-- RIGHT DROPDOWN -->
+  <div id="dropdownRight" class="dropdown right-dropdown">
+    <a href="normal.html">Normal</a>
+    <a href="sports.html">Sports</a>
+    <a href="luxury.html">Luxury</a>
+    <a href="premium.html">Premium</a>
+  </div>
+
+</header>
+
+<script>
+  const menuLeft = document.getElementById("menuLeft");
+  const menuRight = document.getElementById("menuRight");
+  const dropdownLeft = document.getElementById("dropdownLeft");
+  const dropdownRight = document.getElementById("dropdownRight");
+
+  function toggle(menu, dropdown, otherMenu, otherDropdown) {
+    menu.classList.toggle("open");
+    dropdown.classList.toggle("active");
+
+    otherMenu.classList.remove("open");
+    otherDropdown.classList.remove("active");
+  }
+
+  menuLeft.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggle(menuLeft, dropdownLeft, menuRight, dropdownRight);
+  });
+
+  menuRight.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggle(menuRight, dropdownRight, menuLeft, dropdownLeft);
+  });
+
+  document.addEventListener("click", () => {
+    menuLeft.classList.remove("open");
+    menuRight.classList.remove("open");
+    dropdownLeft.classList.remove("active");
+    dropdownRight.classList.remove("active");
+  });
+</script>
+
+</body>
+</html>
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nissan NISMO | Performance &amp; Gallery</title>
+  <link rel="icon" type="image/x-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Nissan_2020_logo.svg/512px-Nissan_2020_logo.svg.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: whitesmoke;
+      color: #111;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      letter-spacing: 1px;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+  
+
+
+    /* ---------- GALLERY ---------- */
+    .gallery-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 30px;
+      padding: 30px;
+      scroll-behavior: smooth;
+    }
+
+    .gallery::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery img {
+      height: 300px;
+      width: auto;
+      border-radius: 15px;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    .scroll-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-top: 15px;
+    }
+
+    .scroll-btn {
+      background: #000;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .scroll-btn:hover {
+      background: #e60000;
+      transform: scale(1.1);
+    }
+
+    /* ---------- VIDEO SECTION ---------- */
+    .video-container {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 40px;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .video-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ---------- NISMO STORY ---------- */
+    .nismo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .nismo-left h2 {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .nismo-left span {
+      color: #e60012;
+    }
+
+    .nismo-right p {
+      font-size: 1.1rem;
+      color: #333;
+      text-align: justify;
+    }
+
+    .nismo-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .nismo-card {
+      flex: 1;
+      min-width: 280px;
+      text-align: center;
+    }
+
+    .nismo-card img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      transition: transform 0.4s ease;
+    }
+
+    .nismo-card img:hover {
+      transform: scale(1.03);
+    }
+
+    .nismo-card h3 {
+      margin-top: 15px;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .nismo-card p {
+      font-size: 1rem;
+      color: #555;
+    }
+
+    /* ---------- AERODYNAMICS ---------- */
+    .aero-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .aero-left h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+
+    .aero-left h3 {
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    .aero-right p {
+      font-size: 1.05rem;
+      color: #333;
+      text-align: justify;
+    }
+
+    .aero-image {
+      width: 100%;
+      margin-top: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.4s ease;
+    }
+
+    .aero-image:hover {
+      transform: scale(1.02);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      .gallery img {
+        height: 220px;
+      }
+      .nismo-top, .aero-section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .aero-right p, .nismo-right p {
+        text-align: center;
+      }
+      .scroll-btn {
+        padding: 8px 16px;
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery img {
+        height: 150px;
+      }
+      .scroll-btn {
+        padding: 6px 14px;
+        font-size: 14px;
+      }
+    }
+  </style>
+
+
+
+
+
+
+  <!-- GALLERY SECTION -->
+  <section>
+    <div class="gallery-container">
+      <div class="gallery" id="gallery">
+        <img src="https://www.nissanusa.com/content/dam/Nissan/global/experience_nissan/performance/site-simp/carousel/gtr-nismo.jpg" alt="GT-R NISMO">
+        <img src="https://www.nissanusa.com/content/dam/Nissan/global/experience_nissan/performance/site-simp/carousel/nissan-nismo-gtr.jpg" alt="Nissan NISMO GT-R">
+        <img src="https://www.nissanusa.com/content/dam/Nissan/us/experience_nissan/performance/2026-nissan-z-nismo-sports-white-front-view.jpg" alt="2026 Nissan Z Nismo Sports white front view">
+        <img src="https://www.nissanusa.com/content/dam/Nissan/us/experience_nissan/performance/2026-nissan-z-nismo-sports-white-rear-view.jpg" alt="2026 Nissan Z Nismo Sports white rear view">
+      </div>
+    </div>
+
+    <div class="scroll-buttons">
+      <button class="scroll-btn" onclick="scrollGallery('left')">← Prev</button>
+      <button class="scroll-btn" onclick="scrollGallery('right')">Next →</button>
+    </div>
+  </section>
+
+  <!-- PERFORMANCE VIDEO -->
+  <section>
+    <div class="video-container">
+      <iframe src="https://www.youtube.com/embed/POwdR_1UQhY?start=3" title="Nissan NISMO Performance Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- WHY ONLY NISMO -->
+  <section>
+    <div class="nismo-top">
+      <div class="nismo-left">
+        <h2>Why only a <span>NISMO</span> feels like a <span>NISMO</span></h2>
+      </div>
+      <div class="nismo-right">
+        <p>
+          Great handling isn’t a result of just data. It requires a human touch. 
+          NISMO development drivers are much more than just racecar drivers focused on lap times. 
+          They focus on what the vehicle should feel like — thrilling, responsive, and alive. 
+          They ensure every NISMO feels truly exceptional on both road and track.
+        </p>
+      </div>
+    </div>
+
+    <div class="nismo-gallery">
+      <div class="nismo-card">
+        <img src="https://www.nissanusa.com/content/dam/Nissan/global/experience_nissan/performance/site-simp/two-img-mosaics/hiroyoshi-kato.jpg" alt="Nissan Technical Meister Hiroyoshi Kato">
+        <h3>Hiroyoshi Kato</h3>
+        <p>
+          A Nissan legend and Nürburgring expert, Kato’s expertise ensures that every NISMO model delivers exhilarating precision and performance.
+        </p>
+      </div>
+
+      <div class="nismo-card">
+        <img src="https://www.nissanusa.com/content/dam/Nissan/global/experience_nissan/performance/site-simp/two-img-mosaics/nismo-badge.jpg" alt="NISMO Badge">
+        <h3>The NISMO Badge</h3>
+        <p>
+          More than a logo — it’s a symbol of engineering mastery, relentless testing, and Nissan’s dedication to pure performance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AERODYNAMICS -->
+  <section>
+    <div class="aero-section">
+      <div class="aero-left">
+        <h2>Aerodynamic Alchemy</h2>
+        <h3>Design driven by function</h3>
+      </div>
+      <div class="aero-right">
+        <p>
+          NISMO vehicles are sculpted for performance. Every millimeter is designed for downforce and precision handling. 
+          Elements like the rear diffuser, spoiler, and side sills reduce drag while slicing through the air — proving that form and function can coexist beautifully.
+        </p>
+      </div>
+    </div>
+
+    <img src="https://www.nissanusa.com/content/dam/Nissan/global/experience_nissan/performance/site-simp/main-feature/nismo-gtr.jpg" alt="Nissan NISMO Aerodynamics" class="aero-image">
+  </section>
+
+  <script>
+    const gallery = document.getElementById('gallery');
+    function scrollGallery(direction) {
+      const scrollAmount = 400;
+      if (direction === 'left') {
+        gallery.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+      } else {
+        gallery.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      }
+    }
+  </script>
+<section class="gtr-features">
+  <div class="feature-content">
+    <h2></h2>
+    <h1>Race-proven engineering</h1>
+
+    <!-- Buttons -->
+    <div class="feature-buttons">
+      <button class="tab-btn active" data-target="aero">Adrenaline on tap</button>
+      <button class="tab-btn" data-target="engine">A product of relentless development</button>
+
+    </div>
+  </div>
+
+  <!-- Feature Sections -->
+  <div class="feature-sections">
+    <div class="feature-item active" id="aero">
+      <div class="feature-container">
+        <div class="feature-text">
+          <p>
+            Step on the throttle and feel how race-proven engineering makes every trip through the gears memorable, with quick response, strong low-end torque, a wide powerband, and the unique growl of the exhaust note.
+          </p>
+        </div>
+        <div class="feature-image">
+          <img src="https://www.nissanusa.com/content/dam/Nissan/global/experience_nissan/performance/site-simp/tabs/nissan-nismo-engine-v2.jpg" alt="Aerodynamics">
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-item" id="engine">
+      <div class="feature-container">
+        <div class="feature-text">
+          <p>
+        Regular Nissan vehicles go through years of extensive dynamic development and testing. Then, when they are done, the NISMO team takes it from there and keep on developing. Enter the master craftsman. More tests. More engineering. More perfecting of the driving experience.
+          </p>
+        </div>
+        <div class="feature-image">
+          <img src="https://www.nissanusa.com/content/dam/Nissan/global/experience_nissan/performance/site-simp/tabs/nismo-racing-video.jpg" alt="Twin Turbo V6 Engine">
+        </div>
+      </div>
+    </div>
+
+   
+</div></section>
+
+<style>
+/* ===== BASE ===== */
+.gtr-features {
+  background: whitesmoke;
+  color: black;
+  font-family: 'Poppins', sans-serif;
+  padding: 80px 10%;
+  text-align: left;
+}
+
+/* ===== HEADINGS ===== */
+.gtr-features h2 {
+  color: black;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.gtr-features h1 {
+  font-size: 38px;
+  margin-bottom: 25px;
+}
+
+/* ===== BUTTONS ===== */
+.feature-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.feature-buttons button {
+  background: transparent;
+  border: 2px solid whitesmoke;
+  color:black;
+  padding: 10px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+.feature-buttons button.active,
+.feature-buttons button:hover {
+  background: orange;
+  color: black;
+}
+
+/* ===== FEATURE SECTIONS ===== */
+.feature-sections {
+  position: relative;
+}
+
+.feature-item {
+  display: none;
+  animation: fadeIn 0.6s ease;
+}
+
+.feature-item.active {
+  display: block;
+}
+
+/* ===== FEATURE CONTAINER ===== */
+.feature-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.feature-image img {
+  width: 550px;
+  border-radius: 20px;
+  transition: transform 0.6s ease;
+}
+
+.feature-image img:hover {
+  transform: scale(1.03);
+}
+
+.feature-text {
+  flex: 1;
+  font-size: 17px;
+  line-height: 1.7;
+  color:black;
+  font-weight: 600; /* <-- Bold text */
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .feature-container {
+    flex-direction: column;
+  }
+
+  .feature-image img {
+    width: 100%;
+  }
+
+  .gtr-features h1 {
+    font-size: 28px;
+  }
+}
+@media (max-width: 900px) {
+  .feature-container {
+    flex-direction: column-reverse; /* ✅ Text first, image second */
+  }
+
+  .feature-image img {
+    width: 100%;
+  }
+
+  .gtr-features h1 {
+    font-size: 28px;
+  }
+}
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .feature-container {
+    flex-direction: column-reverse; /* ✅ text above image */
+    text-align: center; /* ✅ better visual balance */
+  }
+
+  .feature-text {
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .feature-image img {
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .gtr-features h1 {
+    font-size: 30px;
+  }
+
+  .feature-buttons {
+    justify-content: center;
+  }
+}
+
+</style>
+
+<script>
+const buttons = document.querySelectorAll('.tab-btn');
+const items = document.querySelectorAll('.feature-item');
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Activate button
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // Show corresponding section
+    items.forEach(item => item.classList.remove('active'));
+    document.getElementById(btn.dataset.target).classList.add('active');
+  });
+});
+</script>
+
+
+
+
+  <section class="nismo-tires">
+    <div class="nismo-content">
+      <div class="nismo-text-left">
+        <h2>Inside the world of NISMO</h2>
+        <h1>It all starts with tires</h1>
+      </div>
+      <div class="nismo-text-right">
+        <p>
+          The right tires are essential to everything else. You can’t tune the shocks, the coils,
+          or even choose the right wheel stiffness until you get the right tire size and compound chosen.
+        </p>
+      </div>
+    </div>
+    <div class="nismo-images">
+      <img src="https://www.nissanusa.com/content/dam/Nissan/global/experience_nissan/performance/site-simp/two-img-mosaics/nismo-tires.jpg" alt="NISMO Tires">
+      <img src="https://www.nissanusa.com/content/dam/Nissan/global/experience_nissan/performance/site-simp/two-img-mosaics/nismo-wheels.jpg" alt="NISMO Wheels">
+    </div>
+  </section>
+
+
+<style>
+  /* ===== NISMO TIRES SECTION ===== */
+.nismo-tires {
+  background: #f5f5f5;
+  padding: 100px 8%; /* top/bottom and left/right padding */
+}
+
+.nismo-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.nismo-text-left {
+  flex: 1;
+  min-width: 280px;
+}
+
+.nismo-text-left h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.nismo-text-left h1 {
+  font-size: 38px;
+  font-weight: 800;
+  color: #000;
+  margin: 0;
+}
+
+.nismo-text-right {
+  flex: 2;
+  max-width: 700px;
+  padding-top: 5px;
+}
+
+.nismo-text-right p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #333;
+  margin: 0;
+  padding-right: 10px;
+}
+
+/* ===== IMAGE LAYOUT ===== */
+.nismo-images {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.nismo-images img {
+  width: 48%;
+  border-radius: 12px;
+  object-fit: cover;
+  transition: transform 0.4s ease, box-shadow 0.3s ease;
+}
+
+.nismo-images img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== RESPONSIVE FIXES ===== */
+@media (max-width: 1000px) {
+  .nismo-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nismo-text-right {
+    max-width: 100%;
+    padding: 0 5%;
+  }
+
+  .nismo-images {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nismo-images img {
+    width: 100%;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nismo-tires {
+    padding: 70px 5%;
+  }
+
+  .nismo-text-left h1 {
+    font-size: 30px;
+  }
+
+  .nismo-text-left h2 {
+    font-size: 18px;
+  }
+
+  .nismo-text-right p {
+    font-size: 16px;
+  }
+}
+
+</style>
+<section class="handling-section">
+  <div class="handling-container">
+    <img src="https://www.nissanusa.com/content/dam/Nissan/global/experience_nissan/performance/site-simp/main-feature/nissan-nismo-gtr-body.jpg" alt="Nissan NISMO Handling" class="handling-image">
+
+    <div class="handling-text">
+      <h2><b>Intimately connected to the road</b></h2>
+      <h3><b>Handling that makes every corner an occasion</b></h3>
+      <p>
+        You feel it through the wheel, the seats, the pedals. Competition-tuned suspensions can feature
+        enhancements like stiffer springs, body dampers, and chassis reinforcements to create incredible handling
+        and precision. Your NISMO responds to your commands as if it were reading your mind.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ===== HANDLING SECTION ===== */
+.handling-section {
+  width: 100%;
+  background-color:whitesmoke;
+  color: black;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.handling-container {
+  max-width: 1200px;
+  text-align: center;
+}
+
+/* Image styling */
+.handling-image {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 30px;
+}
+
+/* Text styling */
+.handling-text h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.handling-text h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.handling-text p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: black;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .handling-text h2 {
+    font-size: 1.6rem;
+  }
+
+  .handling-text h3 {
+    font-size: 1.2rem;
+  }
+
+  .handling-text p {
+    font-size: 0.95rem;
+  }
+}
+</style>
+
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NISMO Touchpoint Section</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: whitesmoke;
+      color: black
+    }
+
+    .touchpoint-section {
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .touchpoint-section img {
+      width: 100%;
+      height: auto;
+      border-radius: 15px;
+      margin-bottom: 30px;
+    }
+
+    .content-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .left-text {
+      flex: 1 1 40%;
+      text-align: left;
+    }
+
+    .left-text h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .left-text h3 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #c00;
+    }
+
+    .right-text {
+      flex: 1 1 55%;
+      text-align: left;
+      font-size: 16px;
+      line-height: 1.6;
+      color: black;
+    }
+
+    @media (max-width: 768px) {
+      .content-wrapper {
+        flex-direction: column;
+      }
+      .left-text, .right-text {
+        flex: 1 1 100%;
+        text-align: center;
+      }
+      .left-text h2, .left-text h3 {
+        text-align: center;
+      }
+    }
+  </style>
+
+
+
+  <section class="touchpoint-section">
+    <img src="https://www.nissanusa.com/content/dam/Nissan/global/experience_nissan/performance/site-simp/main-feature/nissan-z-sportscar-xl-v2.jpg" alt="NISMO Touchpoint Image">
+    <div class="content-wrapper">
+      <div class="left-text">
+        <h2>The touchpoint between car and road</h2>
+        <h3>Gripping performance</h3>
+      </div>
+      <div class="right-text">
+        <p>
+          Bend into a corner and the steering tells you everything you need to know. Step on the brakes and feel control that lets you perfectly balance the chassis for precise handling. Hundreds of tire, brake, and wheel combinations are tested on track and street to find the right match for the chassis and to make sure you’re hard-wired to your drive.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+
+
+<footer class="footer-real">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand-chat">
+        <a href="/" class="footer-logo" aria-label="Homepage">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Nissan_2020_logo.svg/512px-Nissan_2020_logo.svg.png" alt="Brand Logo">
+        </a>
+        <button class="footer-live-chat" aria-label="Live Chat">Live Chat</button>
+      </div>
+
+      <nav class="footer-nav">
+        <div class="footer-column">
+          <h4>ABOUT</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/about.html">About Nissan</a></li>
+            <li><a href="https://www.nissanusa.com/about/culture.html">Culture</a></li>
+            <li><a href="https://usa.nissannews.com/en-US/">News &amp; Events</a></li>
+            <li><a href="https://www.nissanusa.com/business-fleet.html">Business &amp; Fleet</a></li>
+            <li><a href="https://www.nissanusa.com/accessibility.html">Accessibility</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>SHOP</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/vehicles/new.html">All Vehicles</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/search-inventory">Search Inventory</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/request-brochure.html">View a Brochure</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/build-price">Build &amp; Price</a></li>
+            <li><a href="https://www.nissanusa.com/dealer-locator.html">Locate a Dealer</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>OWNERS</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/owners.html">Owner Portal</a></li>
+            <li><a href="https://www.nissanusa.com/parts-service">Schedule Service</a></li>
+            <li><a href="https://www.nissanusa.com/owners/manuals-guides.html">Manuals &amp; Guides</a></li>
+            <li><a href="https://www.nissanusa.com/connect.html">Connected Services</a></li>
+            <li><a href="https://www.nissanusa.com/maintenance-schedules/">Maintenance Schedules</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>OFFERS &amp; FINANCING</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/shopping-tools/deals-incentives-offers.html">Deals &amp; Offers</a></li>
+            <li><a href="https://www.nissanfinance.com/s/login/?language=en_US">Financing Options</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/lease-finance-payment-calculator">Estimate Payments</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/pre-approval.html">Get Pre-Approved</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/request-internet-quote.html">Internet Quote</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-middle">
+      <div class="footer-social">
+        <a href="https://www.tiktok.com/@nissanusa?lang=en" aria-label="TikTok">TikTok</a>
+        <a href="https://www.instagram.com/nissanusa/" aria-label="Instagram">Instagram</a>
+        <a href="https://www.youtube.com/user/nissanusa/featured" aria-label="YouTube">YouTube</a>
+        <a href="https://twitter.com/NissanUSA" aria-label="Twitter">Twitter</a>
+        <a href="https://www.facebook.com/nissanusa/" aria-label="Facebook">Facebook</a>
+        <a href="https://www.pinterest.com/nissanusa/" aria-label="Pinterest">Pinterest</a>
+      </div>
+
+      <div class="footer-extras">
+        <div class="footer-language">
+          <label for="lang-select" class="sr-only">Select Language</label>
+          <select id="lang-select" aria-label="Language selection">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+        <div class="footer-links-small">
+          <a href="https://www.nissanusa.com/sitemap.html">Site Map</a>
+          <a href="https://www.nissanusa.com/contact-us.html">Contact Us</a>
+          <a href="https://www.nissanusa.com/data-privacy.html">Do Not Sell or Share My Personal Information</a>
+          <a href="https://www.nissanusa.com/legal-terms.html">Terms of Use</a>
+          <a href="https://www.nissanusa.com/privacy.html">Privacy Notice</a>
+          <a href="https://www.nissanusa.com/recalls-vin">Recall Information</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="current-year">2025</span> Nissan. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* ✅ Prevent horizontal overflow */
+  }
+
+  .footer-real {
+    background-color: whitesmoke;
+    color: darkred;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding: 40px 20px;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    width: 100%;
+  }
+
+  .footer-brand-chat {
+    flex: 1 1 200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo img {
+    height: 110px;
+    max-width: 100%;
+    filter: brightness(0.95) contrast(1);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+
+  .footer-logo img:hover {
+    filter: brightness(1) contrast(1.05);
+    transform: scale(1.05);
+  }
+
+  .footer-live-chat {
+    padding: 10px 16px;
+    background: transparent;
+    border: 1px solid darkred;
+    color: black;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .footer-live-chat:hover {
+    border-color: darkred;
+    background-color: whitesmoke;
+  }
+
+  .footer-nav {
+    flex: 3 1 600px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    width: 100%;
+  }
+
+  .footer-column h4 {
+    color: black;
+    font-size: 13px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-column li {
+    margin: 8px 0;
+    font-size: 14px;
+  }
+
+  .footer-column li a {
+    color: darkred;
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .footer-column li a:hover {
+    color: black;
+    text-decoration: underline;
+  }
+
+  .footer-middle {
+    border-top: 1px solid darkred;
+    padding-top: 30px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-social a {
+    color: darkred;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-social a:hover {
+    color: black;
+  }
+
+  .footer-extras {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .footer-language select {
+    background-color: transparent;
+    color: black;
+    border: 1px solid darkred;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .footer-links-small {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links-small a {
+    color: black;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .footer-links-small a:hover {
+    color: black;
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid darkred;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: darkred;
+  }
+
+  /* ✅ Responsive Fixes */
+  @media (max-width: 900px) {
+    .footer-nav {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 30px;
+    }
+    .footer-nav {
+      grid-template-columns: 1fr;
+    }
+    .footer-middle {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .footer-extras {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+    .footer-links-small {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+</style>
+
+<script>
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+</body></html>

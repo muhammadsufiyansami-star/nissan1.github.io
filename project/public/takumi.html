@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nissan Prime</title>
+  <link rel="icon" type="image/x-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Nissan_2020_logo.svg/512px-Nissan_2020_logo.svg.png">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== GLOBAL STYLES ===== */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: whitesmoke;
+      overflow-x: hidden;
+      color: gray;
+    }
+
+    a { text-decoration: none; }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: transparent;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 20px;
+      z-index: 1000;
+    }
+
+    /* ===== HAMBURGER MENU (LEFT) ===== */
+    .menu-toggle {
+      position: absolute;
+      left: 20px;
+      top: 15px;
+      width: 28px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      z-index: 1100;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 100%;
+      background: black;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .menu-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* ===== DROPDOWN MENU ===== */
+    .dropdown {
+      position: absolute;
+      left: 60px;
+      top: 10px;
+      background: rgba(0, 0, 0, 0.9);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-30px);
+      transition: all 0.4s ease;
+      min-width: 180px;
+      z-index: 1200;
+      overflow: hidden;
+    }
+
+    .dropdown.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .dropdown a {
+      color: white;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      transform: translateX(-25px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .dropdown.active a {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .dropdown a:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ===== LOGO ===== */
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: white;
+      text-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+      text-align: center;
+      margin-top: 10px;
+    }
+    .logo span {
+      color: #e60000;
+      font-weight: 900;
+    }
+
+    /* ===== SEARCH BAR ===== */
+    .search-bar {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+    }
+    .search-bar input {
+      width: 260px;
+      padding: 8px 14px;
+      border-radius: 25px;
+      border: none;
+      font-size: 14px;
+      color: white;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+    .search-bar input:focus {
+      border-color: #e60000;
+      box-shadow: 0 0 8px rgba(230, 0, 0, 0.5);
+      outline: none;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      margin-bottom: 0;
+    }
+    .hero-section img.hero {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    @media (max-width: 1024px) {
+      .hero-section { height: auto; }
+      .hero-section img.hero { height: auto; object-fit: contain; }
+    }
+    @media (max-width: 600px) {
+      .hero-section { margin-top: 60px; }
+    }
+
+    /* ===== SPECIAL EDITIONS ===== */
+    .special-editions {
+      background: whitesmoke;
+      color: black;
+      font-family: 'Poppins', sans-serif;
+      padding: 80px 20px;
+      overflow: hidden;
+    }
+    .special-header {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto 70px;
+    }
+    .special-header h1 {
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+    }
+    .special-header p {
+      color:black;
+      margin-top: 10px;
+    }
+    .special-header .intro {
+      line-height: 1.7;
+      margin-top: 20px;
+    }
+
+    /* ===== AERO FLOW ===== */
+    .aero-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 100px;
+      position: relative;
+    }
+    .aero-flow::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: black;
+      transform: translateX(-50%);
+    }
+
+    /* ===== CARDS ===== */
+    .aero-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease;
+    }
+    .aero-card.left { flex-direction: row; }
+    .aero-card.right { flex-direction: row-reverse; }
+    .aero-card.show { opacity: 1; transform: translateY(0); }
+
+    .aero-card img {
+      width: 500px;
+      height: 300px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px black;
+      object-fit: cover;
+    }
+    .aero-info { width: 45%; }
+    .aero-info h2 { font-size: 1.8rem; margin-bottom: 5px; }
+    .availability { color: orange; font-weight: 500; margin-bottom: 8px; }
+    .aero-info h4 { color: black; margin-bottom: 15px; font-weight: 400; }
+    .explore-btn {
+      display: inline-block;
+      background: orange;
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .explore-btn:hover { background: darkorange; }
+
+    @media (max-width: 900px) {
+      .aero-card,
+      .aero-card.left,
+      .aero-card.right {
+        flex-direction: column;
+        text-align: center;
+      }
+      .aero-card img,
+      .aero-info { width: 100%; }
+      .aero-flow::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <img src="https://www.wsupercars.com/wallpapers-regular/Nissan/2024-Nissan-GT-R-T-Spec-Takumi-Edition-003-1080.jpg" alt="Nissan GT-R Hero" class="hero">
+  </section>
+
+  <!-- HEADER -->
+  <header>
+    <!-- LEFT HAMBURGER -->
+    <div id="menu" class="menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+    <div id="dropdown" class="dropdown">
+      <a href="nissan.html">Home</a>
+        <a href="sky.html">Skyline</a>
+      <a href="takumi.html">Takumi</a>
+      <a href="nismo.html">Nismo</a>
+      <a href="tspec.html">T-spec</a>
+    </div>
+
+    <div class="logo">NISSAN <span>PRIME</span></div>
+
+  
+  </header>
+<!-- JS -->
+  <script>
+    // Hamburger menu toggle
+    const menu = document.getElementById("menu");
+    const dropdown = document.getElementById("dropdown");
+
+    menu.addEventListener("click", (e) => {
+      e.stopPropagation();
+      menu.classList.toggle("open");
+      dropdown.classList.toggle("active");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!menu.contains(e.target) && !dropdown.contains(e.target)) {
+        menu.classList.remove("open");
+        dropdown.classList.remove("active");
+      }
+    });
+
+    document.addEventListener("touchstart", (e) => {
+      if (!menu.contains(e.target) && !dropdown.contains(e.target)) {
+        menu.classList.remove("open");
+        dropdown.classList.remove("active");
+      }
+    });
+
+    // Animate cards when visible
+    document.addEventListener("DOMContentLoaded", () => {
+      const cards = document.querySelectorAll(".aero-card");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      cards.forEach((card) => observer.observe(card));
+    });
+  </script>
+
+</body>
+</html>
+<section class="gt-r-takumi">
+  <!-- Top Text Section -->
+  <div class="takumi-text">
+    <h2>2024 NISSAN GT-R T-SPEC TAKUMI EDITION</h2>
+    <p><strong>Honoring the passion of master craftsmen</strong></p>
+    <p>
+      A GT-R is a uniquely personal vision of ultimate performance. Each engine is hand-assembled by one of the world’s five master Takumi craftsmen. To celebrate their passion, the 2024 T-spec Takumi Edition features a specially tuned, high-spec engine, special badging, and a T-spec–exclusive exterior and interior color combination. Only 50 will be produced, making this personal vision an incredibly rare sight. <em>(Limited Availability)</em>
+    </p>
+    <a href="https://www.nissanusa.com/shopping-tools/build-price?models=gt-r&modelYear=current-year" class="build-btn">Build & Price</a>
+  </div>
+
+  <!-- Bottom Image Section -->
+  <div class="takumi-image">
+    <img src="https://www.nissanusa.com/content/dam/Nissan/us/vehicles/gtr/2024/site-simp/takumi/2024-nissan-gt-r-t-spec-takumi-edition-rear-3-4-view-v2.jpg" alt="2024 Nissan GT-R T-Spec Takumi Edition">
+  </div>
+</section>
+
+<style>
+.gt-r-takumi {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 0 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.takumi-text {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.takumi-text h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: black;
+}
+
+.takumi-text p {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 10px;
+  color: black;
+}
+
+.takumi-text strong {
+  color: #e60000; /* Highlight subtitle */
+}
+
+.build-btn {
+  display: inline-block;
+  background: orange;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+  margin-top: 10px;
+}
+
+.build-btn:hover {
+  background: darkorange;
+}
+
+.takumi-image img {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+  margin-top: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+  .gt-r-takumi {
+    padding: 20px;
+  }
+
+  .takumi-text h2 {
+    font-size: 1.7rem;
+  }
+
+  .takumi-text p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
+</style>
+<section class="gtr-features">
+  <div class="feature-content">
+    <h2></h2>
+    <h1>The colors of exclusivity </h1>
+
+    <!-- Buttons -->
+    <div class="feature-buttons">
+      <button class="tab-btn active" data-target="aero">Mori Green Interior</button>
+      <button class="tab-btn" data-target="engine">Red Takumi</button>
+      <button class="tab-btn" data-target="handling">Gold-Plate VIN</button>
+    </div>
+  </div>
+
+  <!-- Feature Sections -->
+  <div class="feature-sections">
+    <div class="feature-item active" id="aero">
+      <div class="feature-container">
+        <div class="feature-text">
+          <p>
+      The GT-R T-spec Takumi Edition will be produced exclusively with rich Mori Green trim on the seats, door panels, and center stack. (Limited Availability) 
+          </p>
+        </div>
+        <div class="feature-image">
+          <img src="https://www.nissanusa.com/content/dam/Nissan/us/vehicles/gtr/2024/site-simp/takumi/2024-nissan-gt-r-t-spec-takumi-edition-interior-mori-green-trim-seats-doors-center-stack.jpg" alt="Aerodynamics">
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-item" id="engine">
+      <div class="feature-container">
+        <div class="feature-text">
+          <p>
+    Under the hood lies a high-spec engine featuring tighter tolerances and precision balancing, assembled from engine parts that are carefully measured and selected by the Takumi.  All of this is indicated by a nameplate with a unique red text, signifying the Takumi’s special care of this engine. (Limited Availability) 
+          </p>
+        </div>
+        <div class="feature-image">
+          <img src="https://www.nissanusa.com/content/dam/Nissan/us/vehicles/gtr/2024/site-simp/takumi/2024-nissan-gt-r-t-spec-takumi-edition-red-takumi-certification-plate-engine.jpg" alt="Twin Turbo V6 Engine">
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-item" id="handling">
+      <div class="feature-container">
+        <div class="feature-text">
+          <p>
+            The 2024 Takumi Edition features a gold-toned VIN plate as an homage to the legendary R34 M-spec Nur. With a special N1 engine featuring a tighter tolerance and better balance, the R34 M-spec (and V-spec) were also identified by a gold-toned VIN plate.
+(Limited Availability)
+          </p>
+        </div>
+        <div class="feature-image">
+          <img src="https://www.nissanusa.com/content/dam/Nissan/us/vehicles/gtr/2024/site-simp/takumi/2024-nissan-gt-r-t-spec-takumi-edition-features-gold-tone-vin-plate-homage-r34-m-spec-nur-.jpg" alt="Dynamic Handling">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ===== BASE ===== */
+.gtr-features {
+  background: whitesmoke;
+  color: black;
+  font-family: 'Poppins', sans-serif;
+  padding: 80px 10%;
+  text-align: left;
+}
+
+/* ===== HEADINGS ===== */
+.gtr-features h2 {
+  color: black;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.gtr-features h1 {
+  font-size: 38px;
+  margin-bottom: 25px;
+}
+
+/* ===== BUTTONS ===== */
+.feature-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.feature-buttons button {
+  background: transparent;
+  border: 2px solid whitesmoke;
+  color:black;
+  padding: 10px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+.feature-buttons button.active,
+.feature-buttons button:hover {
+  background: orange;
+  color: black;
+}
+
+/* ===== FEATURE SECTIONS ===== */
+.feature-sections {
+  position: relative;
+}
+
+.feature-item {
+  display: none;
+  animation: fadeIn 0.6s ease;
+}
+
+.feature-item.active {
+  display: block;
+}
+
+/* ===== FEATURE CONTAINER ===== */
+.feature-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.feature-image img {
+  width: 550px;
+  border-radius: 20px;
+  transition: transform 0.6s ease;
+}
+
+.feature-image img:hover {
+  transform: scale(1.03);
+}
+
+.feature-text {
+  flex: 1;
+  font-size: 17px;
+  line-height: 1.7;
+  color:black;
+  font-weight: 600; /* <-- Bold text */
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .feature-container {
+    flex-direction: column;
+  }
+
+  .feature-image img {
+    width: 100%;
+  }
+
+  .gtr-features h1 {
+    font-size: 28px;
+  }
+}
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .feature-container {
+    flex-direction: column-reverse; /* ✅ text above image */
+    text-align: center; /* ✅ better visual balance */
+  }
+
+  .feature-text {
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .feature-image img {
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .gtr-features h1 {
+    font-size: 30px;
+  }
+
+  .feature-buttons {
+    justify-content: center;
+  }
+}
+
+</style>
+
+<script>
+const buttons = document.querySelectorAll('.tab-btn');
+const items = document.querySelectorAll('.feature-item');
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Activate button
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // Show corresponding section
+    items.forEach(item => item.classList.remove('active'));
+    document.getElementById(btn.dataset.target).classList.add('active');
+  });
+});
+</script>
+<!-- AERODYNAMICS / WHEELS SECTION -->
+<section>
+  <div class="aero-section">
+    <div class="aero-left">
+      <h2>Precious Metal</h2>
+      <h3></h3>
+      <p>
+        The GT-R T-spec Takumi Edition rolling stock features <strong>unique gold-painted, NISMO®-forged wheels</strong> and the <strong>Nissan/Brembo® Carbon Ceramic Braking System</strong>.
+      </p>
+    </div>
+    <div class="aero-right">
+      <img src="https://www.nissanusa.com/content/dam/Nissan/us/vehicles/gtr/2024/site-simp/takumi/2024-nissan-gt-r-t-spec-takumi-edition-gold-painted-nismo-wheels-nissan-brembo-brakes-v2.jpg" alt="Nissan NISMO Aerodynamics" class="aero-image">
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Base styles */
+  .aero-section {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto;
+  }
+
+  .aero-left {
+    flex: 1;
+  }
+
+  .aero-left h2 {
+    color: #c09a3b; /* Gold accent */
+    margin-top: 0;
+  }
+
+  .aero-left p {
+    line-height: 1.6;
+  }
+
+  .aero-right {
+    flex: 1;
+    text-align: center;
+  }
+
+  .aero-right img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  /* Responsive for tablets and mobile */
+  @media (max-width: 1024px) {
+    .aero-section {
+      flex-direction: column;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .aero-left, .aero-right {
+      flex: none;
+      width: 100%;
+    }
+
+    .aero-left p {
+      margin: 0 auto;
+    }
+  }
+</style>
+
+<script>
+  const gallery = document.getElementById('gallery');
+  function scrollGallery(direction) {
+    const scrollAmount = 400;
+    if (direction === 'left') {
+      gallery.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    } else {
+      gallery.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+  }
+</script>
+<section class="shop-home">
+  <div class="shop-row">
+    <!-- LEFT: Text -->
+    <div class="shop-text">
+      <h3>SHOP@HOME</h3>
+      <h2><strong>Shop, drive &amp; buy online</strong></h2>
+      <p>
+        <strong>
+          Pick a trim, color, package, and accessories to create your ideal GT-R. 
+          Then, connect with a local dealer or buy online at a participating Buy@Home dealer.
+        </strong>
+        
+      </p>
+    </div>
+
+    <!-- RIGHT: Image -->
+    <div class="shop-image">
+      <img src="https://www.nissanusa.com/content/dam/Nissan/us/vehicles/gtr/2024/site-simp/common-assets/2024-nissan-gt-r-driving-around-curve-snow.jpg" alt="Nissan GT-R Buy@Home online shopping">
+    </div>
+  </div>
+</section>
+
+<style>
+/* ===== SHOP@HOME SECTION ===== */
+.shop-home {
+  padding: 60px 10%;
+  background: #fff;
+  font-family: 'Poppins', sans-serif;
+  color: #111;
+}
+
+.shop-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+/* ===== LEFT TEXT ===== */
+.shop-text {
+  flex: 1;
+}
+.shop-text h2 {
+  font-size: 2rem;
+  color: orange;
+  font-weight: 500; /* Not bold */
+  margin-bottom: 10px;
+}
+.shop-text h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  font-weight: 800; /* Bold for this line only */
+  color: #222;
+}
+.shop-text p {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+/* ===== IMAGE ===== */
+.shop-image {
+  flex: 1;
+  text-align: right;
+}
+.shop-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+.shop-image img:hover {
+  transform: scale(1.03);
+}
+
+/* ===== POPUP ===== */
+.popup-container {
+  position: relative;
+  display: inline-block;
+  margin-left: 6px;
+}
+.popup-trigger {
+  background: orange;
+  color: #fff;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.popup-trigger:hover {
+  background: #ff9800;
+}
+.popup-box {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100%);
+  width: 320px;
+  background: #fff;
+  color: #444;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 10;
+}
+.popup-container:hover .popup-box {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-110%);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .shop-row {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .shop-text {
+    text-align: center;
+  }
+  .shop-image {
+    text-align: center;
+  }
+  .shop-image img {
+    max-width: 100%;
+  }
+  .popup-box {
+    width: 90vw;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100%);
+  }
+}
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .feature-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .feature-image img {
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  .feature-text {
+    font-size: 15px;
+    padding: 0 10px;
+  }
+
+  .feature-buttons {
+    justify-content: center;
+  }
+}
+</style>
+
+<script>
+  // ===== FEATURE TAB SWITCHING =====
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const featureItems = document.querySelectorAll('.feature-item');
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      // remove active state
+      tabButtons.forEach(b => b.classList.remove('active'));
+      featureItems.forEach(i => i.classList.remove('active'));
+
+      // add new active
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+    });
+  });
+</script>
+<footer class="footer-real">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand-chat">
+        <a href="/" class="footer-logo" aria-label="Homepage">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Nissan_2020_logo.svg/512px-Nissan_2020_logo.svg.png" alt="Brand Logo">
+        </a>
+        <button class="footer-live-chat" aria-label="Live Chat">Live Chat</button>
+      </div>
+
+      <nav class="footer-nav">
+        <div class="footer-column">
+          <h4>ABOUT</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/about.html">About Nissan</a></li>
+            <li><a href="https://www.nissanusa.com/about/culture.html">Culture</a></li>
+            <li><a href="https://usa.nissannews.com/en-US/">News &amp; Events</a></li>
+            <li><a href="https://www.nissanusa.com/business-fleet.html">Business &amp; Fleet</a></li>
+            <li><a href="https://www.nissanusa.com/accessibility.html">Accessibility</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>SHOP</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/vehicles/new.html">All Vehicles</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/search-inventory">Search Inventory</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/request-brochure.html">View a Brochure</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/build-price">Build &amp; Price</a></li>
+            <li><a href="https://www.nissanusa.com/dealer-locator.html">Locate a Dealer</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>OWNERS</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/owners.html">Owner Portal</a></li>
+            <li><a href="https://www.nissanusa.com/parts-service">Schedule Service</a></li>
+            <li><a href="https://www.nissanusa.com/owners/manuals-guides.html">Manuals &amp; Guides</a></li>
+            <li><a href="https://www.nissanusa.com/connect.html">Connected Services</a></li>
+            <li><a href="https://www.nissanusa.com/maintenance-schedules/">Maintenance Schedules</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>OFFERS &amp; FINANCING</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/shopping-tools/deals-incentives-offers.html">Deals &amp; Offers</a></li>
+            <li><a href="https://www.nissanfinance.com/s/login/?language=en_US">Financing Options</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/lease-finance-payment-calculator">Estimate Payments</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/pre-approval.html">Get Pre-Approved</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/request-internet-quote.html">Internet Quote</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-middle">
+      <div class="footer-social">
+        <a href="https://www.tiktok.com/@nissanusa?lang=en" aria-label="TikTok">TikTok</a>
+        <a href="https://www.instagram.com/nissanusa/" aria-label="Instagram">Instagram</a>
+        <a href="https://www.youtube.com/user/nissanusa/featured" aria-label="YouTube">YouTube</a>
+        <a href="https://twitter.com/NissanUSA" aria-label="Twitter">Twitter</a>
+        <a href="https://www.facebook.com/nissanusa/" aria-label="Facebook">Facebook</a>
+        <a href="https://www.pinterest.com/nissanusa/" aria-label="Pinterest">Pinterest</a>
+      </div>
+
+      <div class="footer-extras">
+        <div class="footer-language">
+          <label for="lang-select" class="sr-only">Select Language</label>
+          <select id="lang-select" aria-label="Language selection">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+        <div class="footer-links-small">
+          <a href="https://www.nissanusa.com/sitemap.html">Site Map</a>
+          <a href="https://www.nissanusa.com/contact-us.html">Contact Us</a>
+          <a href="https://www.nissanusa.com/data-privacy.html">Do Not Sell or Share My Personal Information</a>
+          <a href="https://www.nissanusa.com/legal-terms.html">Terms of Use</a>
+          <a href="https://www.nissanusa.com/privacy.html">Privacy Notice</a>
+          <a href="https://www.nissanusa.com/recalls-vin">Recall Information</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="current-year">2025</span> Nissan. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* ✅ Prevent horizontal overflow */
+  }
+
+  .footer-real {
+    background-color: whitesmoke;
+    color: darkred;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding: 40px 20px;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    width: 100%;
+  }
+
+  .footer-brand-chat {
+    flex: 1 1 200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo img {
+    height: 110px;
+    max-width: 100%;
+    filter: brightness(0.95) contrast(1);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+
+  .footer-logo img:hover {
+    filter: brightness(1) contrast(1.05);
+    transform: scale(1.05);
+  }
+
+  .footer-live-chat {
+    padding: 10px 16px;
+    background: transparent;
+    border: 1px solid darkred;
+    color: black;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .footer-live-chat:hover {
+    border-color: darkred;
+    background-color: whitesmoke;
+  }
+
+  .footer-nav {
+    flex: 3 1 600px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    width: 100%;
+  }
+
+  .footer-column h4 {
+    color: black;
+    font-size: 13px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-column li {
+    margin: 8px 0;
+    font-size: 14px;
+  }
+
+  .footer-column li a {
+    color: darkred;
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .footer-column li a:hover {
+    color: black;
+    text-decoration: underline;
+  }
+
+  .footer-middle {
+    border-top: 1px solid darkred;
+    padding-top: 30px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-social a {
+    color: darkred;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-social a:hover {
+    color: black;
+  }
+
+  .footer-extras {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .footer-language select {
+    background-color: transparent;
+    color: black;
+    border: 1px solid darkred;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .footer-links-small {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links-small a {
+    color: black;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .footer-links-small a:hover {
+    color: black;
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid darkred;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: darkred;
+  }
+
+  /* ✅ Responsive Fixes */
+  @media (max-width: 900px) {
+    .footer-nav {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 30px;
+    }
+    .footer-nav {
+      grid-template-columns: 1fr;
+    }
+    .footer-middle {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .footer-extras {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+    .footer-links-small {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+</style>
+
+<script>
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+</body></html>

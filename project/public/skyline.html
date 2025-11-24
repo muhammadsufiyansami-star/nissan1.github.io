@@ -1,0 +1,1232 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nissan GT-R 34</title>
+  <link rel="icon" type="image/x-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Nissan_2020_logo.svg/512px-Nissan_2020_logo.svg.png">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: whitesmoke;
+      overflow-x: hidden;
+      color: gray;
+    }
+
+    /* ===== HEADER (bottom fixed) ===== */
+    header {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 20px;
+      z-index: 1000;
+      border-top: 2px solid rgba(0, 0, 0, 0.1);
+    }
+
+    /* ===== LEFT MENU ===== */
+    .menu-left {
+      position: absolute;
+      left: 20px;
+      bottom: 10px;
+    }
+
+    /* ===== RIGHT MENU ===== */
+    .menu-right {
+      position: absolute;
+      right: 20px;
+      bottom: 10px;
+    }
+
+    .menu-toggle {
+      width: 28px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 100%;
+      background: black;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-toggle.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .menu-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* ===== LOGO ===== */
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: white;
+      text-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    .logo span {
+      color: #e60000;
+    }
+
+    /* ===== SEARCH BAR ===== */
+    .search-bar {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-bar input {
+      width: 180px;
+      padding: 6px 12px;
+      border-radius: 25px;
+      border: none;
+      font-size: 13px;
+      color: white;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .search-bar input:focus {
+      border-color: #e60000;
+      box-shadow: 0 0 8px rgba(230, 0, 0, 0.5);
+      outline: none;
+    }
+
+    /* ===== DROPDOWNS ===== */
+    .dropdown {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.9);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+      min-width: 200px;
+      z-index: 1200;
+      overflow: hidden;
+    }
+
+    .dropdown.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transform: translateX(-40px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .dropdown.active a {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .dropdown a:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    #dropdown1 {
+      bottom: 55px;
+      left: 20px;
+    }
+
+    #dropdown2 {
+      bottom: 55px;
+      right: 1cm;
+    }
+
+    /* ===== HERO IMAGE ===== */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===== RESPONSIVE FIXES ===== */
+    @media (max-width: 768px) {
+      .logo {
+        font-size: 1.5rem;
+      }
+      .search-bar input {
+        width: 150px;
+      }
+    }
+    /* ===== HERO IMAGE FULL (No Crop) ===== */
+.hero-section {
+  width: 100%;
+  height: auto; /* let it adjust to image height */
+  max-height: 100vh; /* optional: limit max height */
+  overflow: hidden;
+}
+
+.hero {
+  width: 100%;
+  height: auto; /* keeps aspect ratio */
+  display: block;
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- HERO IMAGE -->
+  <section class="hero-section">
+    <img src="https://www.wsupercars.com/wallpapers-regular/Nissan/2001-Nissan-Skyline-R34-Nismo-001-1080.jpg" alt="Nissan GT-R Hero" class="hero">
+  </section>
+
+  <!-- HEADER AT BOTTOM -->
+  <header>
+    <div class="menu-left">
+      <div id="menu1" class="menu-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="menu-right">
+      <div id="menu2" class="menu-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="logo">NISSAN <span>SPORTS</span></div>
+
+
+
+    <div id="dropdown1" class="dropdown">
+      <a href="nissan.html">Home</a>
+      <a href="models.html">Models</a>
+      <a href="performance.html">Performance</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="index.html">Contact</a>
+    </div>
+
+    <div id="dropdown2" class="dropdown">
+      <a href="normal.html">Normal</a>
+      <a href="sports.html">Sports</a>
+      <a href="luxury.html">Luxury</a>
+      <a href="premium.html">Premium</a>
+    </div>
+  </header>
+
+  <!-- JS FUNCTIONALITY -->
+  <script>
+    const menu1 = document.getElementById("menu1");
+    const menu2 = document.getElementById("menu2");
+    const dropdown1 = document.getElementById("dropdown1");
+    const dropdown2 = document.getElementById("dropdown2");
+
+    // Toggle left dropdown
+    menu1.addEventListener("click", () => {
+      menu1.classList.toggle("open");
+      dropdown1.classList.toggle("active");
+      dropdown2.classList.remove("active");
+      menu2.classList.remove("open");
+    });
+
+    // Toggle right dropdown
+    menu2.addEventListener("click", () => {
+      menu2.classList.toggle("open");
+      dropdown2.classList.toggle("active");
+      dropdown1.classList.remove("active");
+      menu1.classList.remove("open");
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!menu1.contains(e.target) && !dropdown1.contains(e.target) &&
+          !menu2.contains(e.target) && !dropdown2.contains(e.target)) {
+        dropdown1.classList.remove("active");
+        dropdown2.classList.remove("active");
+        menu1.classList.remove("open");
+        menu2.classList.remove("open");
+      }
+    });
+  </script>
+
+
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skyline Evolution</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+  }
+
+  .container {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .text {
+    flex: 1 1 300px;
+  }
+
+  .text h2 {
+    font-weight: bold;
+    margin: 0 0 10px 0;
+  }
+
+  .text h3 {
+    font-weight: bold;
+    margin: 0 0 15px 0;
+  }
+
+  .image {
+    flex: 1 1 300px;
+    text-align: center;
+  }
+
+  .image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+    }
+    .image {
+      margin-top: 20px;
+    }
+  }
+</style>
+
+
+    <section>
+
+<div class="container">
+  <div class="text">
+    <h2>THE EVOLUTION OF A SUPERCAR</h2>
+    <h3>THE FIRST SKYLINE</h3>
+    <p>
+      The Nissan Skyline was originally produced by the Prince Motor Company in 1957, and then by Nissan (becoming the 'Nissan Skyline') after the two companies merged in 1966. The Skyline was available as either a four-door sedan or a five-door station wagon, and it featured a 1.5L GA-30 engine. It wasn’t until 1964 that the first racing GT Skyline was introduced, still under the Prince Motors flag. The introduction of the GT Skyline marked the Skyline’s shift from sedan to race car.
+    </p>
+  </div>
+  <div class="image">
+    <img src="https://www.nissanusa.com/content/dam/Nissan/us/experience_nissan/newsevents/skyline-to-gt-r/1957-prince-skyline-deluxe_01.jpg.ximg.l_6_m.smart.jpg" alt="First Nissan Skyline">
+  </div>
+</div>
+    </section>
+
+
+
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Generation Nissan Skyline</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+    background-color: #f5f5f5;
+  }
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  .text {
+    flex: 1 1 300px;
+  }
+
+  .text h2 {
+    margin-top: 0;
+  }
+
+  .image {
+    flex: 1 1 300px;
+    text-align: center;
+  }
+
+  .image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+    }
+    .image {
+      margin-top: 20px;
+    }
+  }
+</style>
+
+
+<section>
+<div class="container">
+  <div class="text">
+    <h2>THE FIRST GENERATION NISSAN SKYLINE</h2>
+    <p>Skyline finally became a Nissan in 1969, when the first performance-bred Skyline GT-R was unveiled at the Tokyo Motor Show. It was still a sedan, but it now boasted an inline six engine and (impressive for the day) 160 horsepower. The first generation Nissan Skyline was available from 1969-1972.</p>
+    <p>The 1969 GT-R version of the Skyline was a touring car like no other. Taking cues from the Nissan Prince R380 racing prototype, it relied on a four-valve Dual Overhead Cam engine for power and four-wheel independent suspension for its remarkable handling. The car obliterated the competition in Japan's domestic touring races, winning 52 races in its first three years of competition.</p>
+    <p>The first two-door version was introduced in 1970 with a successful launch and was well-received, but a global gasoline crisis and a move towards stricter emissions standards put the Skyline GT-R on the shelf for a time.</p>
+  </div>
+  <div class="image">
+    <img src="https://www.nissanusa.com/content/dam/Nissan/us/experience_nissan/newsevents/skyline-to-gt-r/1969-skyline-2000-gtr-01.jpg.ximg.l_6_m.smart.jpg" alt="1969 Nissan Skyline GT-R">
+  </div>
+</div>
+</section>
+
+
+
+
+<section class="big-image-section">
+  <img src="https://www.nissanusa.com/content/dam/Nissan/us/experience_nissan/newsevents/skyline-to-gt-r/20th-tokyo-motor-show.jpg.ximg.l_12_m.smart.jpg" alt="Big Nissan Image" class="big-image">
+</section>
+<style>
+/* ===== BIG IMAGE SECTION ===== */
+.big-image-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 60px 0;       /* added more vertical spacing */
+  padding: 0 20px;      /* horizontal padding to avoid touching screen edges */
+}
+
+.big-image {
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  border: 5px solid #333;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  border-radius: 15px;   /* optional: soft corners */
+}
+/* ===== BIG IMAGE SECTION ===== */
+.big-image-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;           /* vertical spacing */
+  padding: 0 10px;          /* smaller horizontal padding */
+  box-sizing: border-box;   /* include padding in width */
+}
+
+.big-image {
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  border: 5px solid #333;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  border-radius: 15px;
+  box-sizing: border-box;   /* include border in width */
+}
+
+/* ===== RESPONSIVE FIXES ===== */
+@media (max-width: 992px) { /* tablets */
+  .big-image-section {
+    padding: 0 15px;
+  }
+  .big-image {
+    border-width: 3px;
+  }
+}
+
+@media (max-width: 768px) { /* mobile */
+  .big-image-section {
+    padding: 0 10px;
+  }
+  .big-image {
+    border-width: 2px;
+    border-radius: 10px;
+  }
+}
+</style>
+<section class="skyline-section">
+  <div class="skyline-container">
+    <div class="skyline-item">
+      <p><strong>SKYLINE C110</strong><br>
+      From 1973 to 1977, the C110 generation Skyline was produced, known as the Kenmari thanks to the commercial with owners named Ken and Mary. It too had a GT-R version but only for 1973, which would make it the last GT-R branded Skyline until 1989.</p>
+      <img src="https://www.nissanusa.com/content/dam/Nissan/us/experience_nissan/newsevents/skyline-to-gt-r/skyline-c110.jpg.ximg.l_4_m.smart.jpg" alt="Skyline C110">
+    </div>
+    
+    <div class="skyline-item">
+      <p><strong>R30 SKYLINE</strong><br>
+      The R30 was a successful and remarkably versatile design, available as a coupe, four-door sedan, five-door hatchback, and a four-door wagon. All told, the R30 was available in 26 variations, none of them really hinting at what the Skyline would one day become.</p>
+      <img src="https://www.nissanusa.com/content/dam/Nissan/us/experience_nissan/newsevents/skyline-to-gt-r/r30-skyline.jpg.ximg.l_6_m.smart.jpg" alt="R30 Skyline">
+    </div>
+
+    <div class="skyline-item">
+      <p><strong>R31 SKYLINE</strong><br>
+      1986 saw the introduction of the R31. It was a little bigger and boxier than previous models, and was the first to get the famous "Red Top" Skyline FJ20 engine with red cam covers and the Nissan Induction Control System.</p>
+      <img src="https://www.nissanusa.com/content/dam/Nissan/us/experience_nissan/newsevents/skyline-to-gt-r/r31-skyline.jpg.ximg.l_6_m.smart.jpg" alt="R31 Skyline">
+    </div>
+  </div>
+</section>
+
+<style>
+.skyline-section {
+  width: 100%;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  background: #f5f5f5;
+}
+
+.skyline-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.skyline-item {
+  flex: 1 1 300px; /* min width 300px, grows as needed */
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.skyline-item p {
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.skyline-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .skyline-item {
+    flex: 1 1 45%;
+  }
+}
+
+@media (max-width: 768px) {
+  .skyline-item {
+    flex: 1 1 100%;
+  }
+}
+</style>
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Layout</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .left-column img,
+  .right-column img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .right-column {
+    flex: 2;
+    min-width: 300px;
+  }
+
+  /* Responsive: stack on small screens */
+  @media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+    }
+  }
+</style>
+
+
+
+<div class="container">
+  <div class="left-column">
+    <img src="https://www.wsupercars.com/wallpapers-regular/Nissan/2001-Nissan-Skyline-R34-Nismo-001-1080.jpg" alt="Left Upper Image">
+    <img src="https://www.wsupercars.com/wallpapers-regular/Nissan/2001-Nissan-Skyline-R34-Nismo-002-1080.jpg" alt="Left Lower Image">
+  </div>
+  <div class="right-column">
+    <img src="https://www.wsupercars.com/wallpapers-regular/Nissan/2001-Nissan-Skyline-R34-Nismo-003-1080.jpg" alt="Big Right Image">
+  </div>
+</div>
+
+
+
+
+<section class="leaf-feature">
+  <div class="image-overlay">
+    <img src="https://www.wsupercars.com/wallpapers-regular/Nissan/1999-Nissan-Skyline-GT-R-001-1080.jpg" alt="2026 Nissan LEAF in blue driving up a curved ramp with pillars on both sides">
+    <div class="text-content">
+      <p class="play"> <strong>2001 Nissan GT-R</strong></p>
+      <h2>2001 <span>NISSAN GT-R</span></h2>
+      <p class="tagline">All-petrol, all-new<br>A bold car for a brave new world.</p>
+    </div>
+  </div>
+</section>
+<style>
+    /* ===== LEAF FEATURE SECTION ===== */
+.leaf-feature {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: whitesmoke;
+}
+
+.leaf-feature img {
+  width: 100%;
+  height: 100%;
+  max-height: 650px;
+  object-fit: cover;
+  filter: brightness(0.75);
+  display: block;
+}
+
+.image-overlay {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.text-content {
+  position: absolute;
+  bottom: 10%;
+  left: 8%;
+  color: whitesmoke;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+.text-content .play {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+  background: rgba(255,255,255,0.1);
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  backdrop-filter: blur(3px);
+}
+
+.text-content h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.text-content h2 span {
+  color: whitesmoke; /* Electric blackaccent */
+}
+
+.text-content .tagline {
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Responsive design for tablet and mobile */
+@media (max-width: 1024px) {
+  .text-content h2 {
+    font-size: 2.2rem;
+  }
+  .text-content .tagline {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .text-content {
+    left: 5%;
+    bottom: 8%;
+    text-align: left;
+  }
+  .text-content h2 {
+    font-size: 1.8rem;
+  }
+  .text-content .tagline {
+    font-size: 1rem;
+  }
+  .text-content .play {
+    font-size: 1rem;
+    padding: 5px 10px;
+  }
+}
+
+</style>
+
+<section style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; padding: 40px; background-color: #f5f5f5;">
+  <!-- LEFT: Paragraph -->
+  <div style="flex: 1 1 400px; padding: 20px;">
+    <h2 style="font-size: 28px; font-weight: bold; margin-bottom: 15px;">Engine Power of the Nissan Skyline R34</h2>
+    <p style="font-size: 18px; line-height: 1.6;">
+      The Nissan Skyline R34 GT-R is powered by the legendary RB26DETT 2.6-liter twin-turbo inline-six engine,
+      producing around <strong>276 horsepower</strong> in stock form, though enthusiasts know it can easily
+      exceed <strong>500 horsepower</strong> with tuning. Its power delivery is smooth yet fierce, and combined with
+      the ATTESA E-TS all-wheel-drive system and advanced aerodynamics, the R34 remains one of the most
+      celebrated performance machines ever built.
+    </p>
+  </div>
+
+  <!-- RIGHT: Image -->
+  <div style="flex: 1 1 400px; text-align: center;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/RB26DETT_R34.jpg" alt="Nissan R34 Engine" style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+  </div>
+</section>
+
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disc Brake Section</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f8f8f8;
+      padding: 20px;
+    }
+
+    .section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .section img {
+      width: 350px;
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    .text {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .text h2 {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .text p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+
+
+
+  <section class="section">
+    <div class="image">
+      <img src="https://www.empoweredautoparts.com.au/assets/full/HW_98450982.jpg?20250303151334=" alt="Disc Brake">
+    </div>
+    <div class="text">
+      <h2>Disc Brake System</h2>
+      <p>
+        The disc brake system delivers superior stopping performance and improved heat dissipation. 
+        With its precision-engineered calipers and ventilated rotors, it ensures consistent braking 
+        even during high-speed driving. The advanced design provides better control, reduced fade, 
+        and a confident driving experience on every road.
+      </p>
+    </div>
+  </section>
+
+
+
+
+<section class="leaf-feature">
+  <div class="image-overlay">
+    <img src="https://www.driftshop.com/media/catalog/category/0/0/0/4/1/2/opti-coiolversSKY.jpg" alt="2001 Nissan GT-R in blue driving up a curved ramp with pillars on both sides">
+    <div class="text-content">
+      <p class="play"><strong>2001 Nissan GT-R</strong></p>
+      <h2>2001 <span>NISSAN GT-R</span></h2>
+      <p class="tagline">All-petrol, all-new<br>A bold car for a brave new world.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ===== LEAF FEATURE SECTION ===== */
+.leaf-feature {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: whitesmoke;
+}
+
+.leaf-feature img {
+  width: 100%;
+  height: 100%;
+  max-height: 650px;
+  object-fit: cover;
+  filter: brightness(0.75);
+  display: block;
+}
+
+.image-overlay {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.text-content {
+  position: absolute;
+  top: 10%;
+  right: 8%;
+  color: whitesmoke;
+  text-align: right;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+.text-content .play {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+  background: rgba(255,255,255,0.1);
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  backdrop-filter: blur(3px);
+}
+
+.text-content h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.text-content h2 span {
+  color: whitesmoke;
+}
+
+.text-content .tagline {
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Responsive design for tablet and mobile */
+@media (max-width: 1024px) {
+  .text-content h2 {
+    font-size: 2.2rem;
+  }
+  .text-content .tagline {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .text-content {
+    right: 5%;
+    top: 8%;
+    text-align: right;
+  }
+  .text-content h2 {
+    font-size: 1.8rem;
+  }
+  .text-content .tagline {
+    font-size: 1rem;
+  }
+  .text-content .play {
+    font-size: 1rem;
+    padding: 5px 10px;
+  }
+}
+</style>
+
+
+<footer class="footer-real">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand-chat">
+        <a href="/" class="footer-logo" aria-label="Homepage">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Nissan_2020_logo.svg/512px-Nissan_2020_logo.svg.png" alt="Brand Logo">
+        </a>
+        <button class="footer-live-chat" aria-label="Live Chat">Live Chat</button>
+      </div>
+
+      <nav class="footer-nav">
+        <div class="footer-column">
+          <h4>ABOUT</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/about.html">About Nissan</a></li>
+            <li><a href="https://www.nissanusa.com/about/culture.html">Culture</a></li>
+            <li><a href="https://usa.nissannews.com/en-US/">News &amp; Events</a></li>
+            <li><a href="https://www.nissanusa.com/business-fleet.html">Business &amp; Fleet</a></li>
+            <li><a href="https://www.nissanusa.com/accessibility.html">Accessibility</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>SHOP</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/vehicles/new.html">All Vehicles</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/search-inventory">Search Inventory</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/request-brochure.html">View a Brochure</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/build-price">Build &amp; Price</a></li>
+            <li><a href="https://www.nissanusa.com/dealer-locator.html">Locate a Dealer</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>OWNERS</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/owners.html">Owner Portal</a></li>
+            <li><a href="https://www.nissanusa.com/parts-service">Schedule Service</a></li>
+            <li><a href="https://www.nissanusa.com/owners/manuals-guides.html">Manuals &amp; Guides</a></li>
+            <li><a href="https://www.nissanusa.com/connect.html">Connected Services</a></li>
+            <li><a href="https://www.nissanusa.com/maintenance-schedules/">Maintenance Schedules</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>OFFERS &amp; FINANCING</h4>
+          <ul>
+            <li><a href="https://www.nissanusa.com/shopping-tools/deals-incentives-offers.html">Deals &amp; Offers</a></li>
+            <li><a href="https://www.nissanfinance.com/s/login/?language=en_US">Financing Options</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/lease-finance-payment-calculator">Estimate Payments</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/pre-approval.html">Get Pre-Approved</a></li>
+            <li><a href="https://www.nissanusa.com/shopping-tools/request-internet-quote.html">Internet Quote</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-middle">
+      <div class="footer-social">
+        <a href="https://www.tiktok.com/@nissanusa?lang=en" aria-label="TikTok">TikTok</a>
+        <a href="https://www.instagram.com/nissanusa/" aria-label="Instagram">Instagram</a>
+        <a href="https://www.youtube.com/user/nissanusa/featured" aria-label="YouTube">YouTube</a>
+        <a href="https://twitter.com/NissanUSA" aria-label="Twitter">Twitter</a>
+        <a href="https://www.facebook.com/nissanusa/" aria-label="Facebook">Facebook</a>
+        <a href="https://www.pinterest.com/nissanusa/" aria-label="Pinterest">Pinterest</a>
+      </div>
+
+      <div class="footer-extras">
+        <div class="footer-language">
+          <label for="lang-select" class="sr-only">Select Language</label>
+          <select id="lang-select" aria-label="Language selection">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+        <div class="footer-links-small">
+          <a href="https://www.nissanusa.com/sitemap.html">Site Map</a>
+          <a href="https://www.nissanusa.com/contact-us.html">Contact Us</a>
+          <a href="https://www.nissanusa.com/data-privacy.html">Do Not Sell or Share My Personal Information</a>
+          <a href="https://www.nissanusa.com/legal-terms.html">Terms of Use</a>
+          <a href="https://www.nissanusa.com/privacy.html">Privacy Notice</a>
+          <a href="https://www.nissanusa.com/recalls-vin">Recall Information</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="current-year">2025</span> Nissan. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* ✅ Prevent horizontal overflow */
+  }
+
+  .footer-real {
+    background-color: whitesmoke;
+    color: darkred;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding: 40px 20px;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    width: 100%;
+  }
+
+  .footer-brand-chat {
+    flex: 1 1 200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo img {
+    height: 110px;
+    max-width: 100%;
+    filter: brightness(0.95) contrast(1);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+
+  .footer-logo img:hover {
+    filter: brightness(1) contrast(1.05);
+    transform: scale(1.05);
+  }
+
+  .footer-live-chat {
+    padding: 10px 16px;
+    background: transparent;
+    border: 1px solid darkred;
+    color: black;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .footer-live-chat:hover {
+    border-color: darkred;
+    background-color: whitesmoke;
+  }
+
+  .footer-nav {
+    flex: 3 1 600px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    width: 100%;
+  }
+
+  .footer-column h4 {
+    color: black;
+    font-size: 13px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-column li {
+    margin: 8px 0;
+    font-size: 14px;
+  }
+
+  .footer-column li a {
+    color: darkred;
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .footer-column li a:hover {
+    color: black;
+    text-decoration: underline;
+  }
+
+  .footer-middle {
+    border-top: 1px solid darkred;
+    padding-top: 30px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-social a {
+    color: darkred;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-social a:hover {
+    color: black;
+  }
+
+  .footer-extras {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .footer-language select {
+    background-color: transparent;
+    color: black;
+    border: 1px solid darkred;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .footer-links-small {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links-small a {
+    color: black;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .footer-links-small a:hover {
+    color: black;
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid darkred;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: darkred;
+  }
+
+  /* ✅ Responsive Fixes */
+  @media (max-width: 900px) {
+    .footer-nav {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 30px;
+    }
+    .footer-nav {
+      grid-template-columns: 1fr;
+    }
+    .footer-middle {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .footer-extras {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+    .footer-links-small {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+</style>
+
+<script>
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+</body></html>
